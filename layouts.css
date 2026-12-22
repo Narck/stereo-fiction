@@ -422,7 +422,7 @@ nav {
   justify-content: space-between;
 }
 .signoff img {
-  width: clamp(135px, 17vw, 310px);
+  width: clamp(115px, 12vw, 220px);
 }
 @media (max-width: 800px) and (orientation: portrait) {
   #email {
