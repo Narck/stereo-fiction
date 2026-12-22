@@ -47,6 +47,19 @@ main header {
     radial-gradient(ellipse, #080708b8 12%, transparent 68%);
   pointer-events: none;
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  #overture:after {
+    background: linear-gradient(
+      #050406ba,
+      transparent 22%,
+      transparent 33%,
+      #08070899 46% 54%,
+      transparent 67%,
+      transparent 78%,
+      #060506c9
+    );
+  }
+}
 .manifesto {
   text-align: center;
   position: relative;

@@ -32,24 +32,59 @@ export function projector(canvas, images) {
 
   let w,
     h,
+    lanes,
     clock = 0
+  // Use the untransformed layout so skipping or replaying the intro cannot
+  // change the framing. Leave space for the second row of navigation.
+  function phoneLanes() {
+    const hero = canvas.parentElement
+    const nav = document.querySelector('header nav')
+    const title = hero.querySelector('.manifesto')
+    const enter = hero.querySelector('#enter')
+    const unit = h / hero.offsetHeight
+    function lane(start, end) {
+      const gap = Math.max(0, (end - start) * unit)
+      return {
+        center: ((start + end) * unit) / 2,
+        thickness: Math.min(gap * 0.72, w * 0.46),
+        bend: Math.min(gap * 0.12, w * 0.085),
+      }
+    }
+    return {
+      top: lane(
+        nav.offsetParent.offsetTop + nav.offsetTop + nav.offsetHeight,
+        title.offsetTop,
+      ),
+      bottom: lane(title.offsetTop + title.offsetHeight, enter.offsetTop),
+    }
+  }
   function ribbon(side) {
-    const mobile = w < h
-    const amplitude = h * (mobile ? 0.085 : 0.13)
-    const thickness = Math.min(h * 0.32, w * 0.45)
-    const phase = clock * 0.18 + (side === 1 ? 2.4 : 0)
+    const lane = side < 0 ? lanes?.top : lanes?.bottom
+    const amplitude = lane?.bend ?? h * (w < h ? 0.085 : 0.13)
+    const thickness = lane?.thickness ?? Math.min(h * 0.32, w * 0.45)
+    const phase = clock * 0.18 + (side === 1 ? 2.4 : 0) - (lane ? 0.55 : 0)
+    // On tall screens, bring the second portrait in from the outer edge.
+    const inset = Math.max(0, thickness / w - 0.38) * 2.5
+    const start = lane
+      ? frame * ((side === 1 ? 2 : 0) + inset)
+      : side === 1
+        ? 850
+        : 0
     // Project the curved edges separately. Changes in apparent height and
     // transport speed give the near turns more weight than the distant ones.
     const stride = Math.max(2, Math.ceil(w / 360))
-    let source =
-      loop * 2 + ((clock * side * 36) % loop) + (side === 1 ? 850 : 0)
+    let source = loop * 2 + ((clock * side * 36) % loop) + start
     for (let x = 0; x < w; x += stride) {
       const u = x / w
       const angle = u * 4.3 + phase
-      const depth = 0.72 + 0.27 * Math.cos(angle + 0.8)
+      const depth = lane
+        ? 0.86 + 0.13 * Math.cos(angle + 0.8)
+        : 0.72 + 0.27 * Math.cos(angle + 0.8)
       const height = thickness * depth
       const bend = amplitude * Math.sin(angle)
-      const center = h * 0.5 + side * (h * 0.376 + bend)
+      const center = lane
+        ? lane.center + side * bend
+        : h * 0.5 + side * (h * 0.376 + bend)
       const slope = ((side * amplitude * 4.3) / w) * Math.cos(angle)
       const sample = (stride * stock.height) / height
       ctx.setTransform(1, slope, 0, 1, x, center - height * 0.5)
@@ -65,7 +100,7 @@ export function projector(canvas, images) {
         height,
       )
       ctx.fillStyle = '#060507'
-      ctx.globalAlpha = 0.82 - 0.59 * depth
+      ctx.globalAlpha = (lane ? 0.68 : 0.82) - 0.59 * depth
       ctx.fillRect(0, 0, stride + 0.5, height)
       const light = Math.pow(Math.max(0, Math.cos(angle * 2.7)), 12)
       if (light > 0.008) {
@@ -93,13 +128,17 @@ export function projector(canvas, images) {
     const ratio = Math.min(devicePixelRatio, 1.6, 2000 / innerWidth)
     const width = Math.round(innerWidth * ratio)
     const height = Math.round(innerHeight * ratio)
-    if (w === width && h === height) return
-    w = canvas.width = width
-    h = canvas.height = height
+    const phone = innerWidth <= 600 && width < height
+    if (w !== width || h !== height) {
+      w = canvas.width = width
+      h = canvas.height = height
+    } else if (!phone && !lanes) return
+    lanes = phone ? phoneLanes() : null
     render()
   }
 
   window.addEventListener('resize', resize)
+  document.fonts.ready.then(resize)
   resize()
   return (progress) => {
     clock = 12 * progress
