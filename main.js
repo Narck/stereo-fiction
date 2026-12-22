@@ -385,7 +385,7 @@ gsap.fromTo(
   },
 )
 document.fonts.ready.then(() => ScrollTrigger.refresh())
-async function behindScenes(film, chapter = 0) {
+async function behindScenes(film, chapter) {
   if (!film) return
   const { openProject } = await import('./process.js')
   if (player.open) player.close()

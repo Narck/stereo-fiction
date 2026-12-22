@@ -1,0 +1,667 @@
+/* The sleeve stays still while the grooves turn behind it. */
+#project[data-design='record'] {
+  --bg: #181214;
+  --accent: #ff7866;
+}
+[data-design='record'] .part-0 {
+  background: radial-gradient(ellipse at 15% 50%, #6a1b26, transparent 58%);
+}
+.desk {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  text-align: left;
+}
+.sleeve {
+  aspect-ratio: 1;
+  width: 74%;
+  position: relative;
+  rotate: -6deg;
+  isolation: isolate;
+}
+.sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.2);
+  border: 6px solid #f6dfbd;
+  box-shadow: 0 15px 40px #0008;
+}
+.sleeve strong {
+  position: absolute;
+  bottom: 4%;
+  left: 5%;
+  font:
+    400 4.8vw Anton,
+    sans-serif;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #fff4c8;
+  line-height: 1.02;
+  max-width: 5em;
+  text-shadow: 3px 4px #a32025;
+}
+.vinyl {
+  position: absolute;
+  inset: 2% -38% 2% 42%;
+  border-radius: 50%;
+  z-index: -1;
+  background:
+    repeating-radial-gradient(#0000 0 2px, #ffffff14 3px 4px),
+    conic-gradient(#101010, #555, #111 22%, #080808, #505050, #101010 73%);
+  box-shadow: 0 10px 26px #0009;
+}
+.vinyl:before {
+  content: 'SF / 01';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: #df4236;
+  color: black;
+  font: 700 1vw monospace;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl {
+    animation: turn 5s linear infinite paused;
+  }
+  .spinning .vinyl {
+    animation-play-state: running;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+.console h3 {
+  margin-bottom: 2vh;
+}
+.console h4 {
+  font:
+    italic 26px Georgia,
+    serif;
+}
+.console p {
+  margin: 15px 0;
+  min-height: 5em;
+}
+.console small {
+  display: block;
+  opacity: 0.8;
+  margin-top: 16px;
+}
+.console .options {
+  justify-content: flex-start;
+  margin: 0;
+  gap: 7px;
+}
+.console .options button {
+  width: clamp(40px, 4vw, 65px);
+  padding: 13px 0;
+  border-radius: 4px;
+  font-family: monospace;
+}
+#project .console [aria-pressed='true'] {
+  background: var(--accent);
+}
+
+.wave {
+  height: 70px;
+  margin: 12px 0;
+  position: relative;
+}
+.wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.wave:focus-within {
+  outline: 1px solid var(--accent);
+}
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+.bars b {
+  flex: 1;
+  background: #f7d8c88c;
+}
+.wave:after {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--played, 0%);
+  border-right: 2px solid var(--accent);
+  background: #ff675b33;
+}
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 10px;
+  background: #090909;
+  padding: 18px;
+}
+.contact-sheet .print img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.contact-sheet span {
+  font: 12px monospace;
+}
+.layer-view,
+.lineup {
+  max-width: 920px;
+  margin: auto;
+}
+[data-design='record'] .part-2 {
+  background: #ebdaca;
+  color: #211315;
+}
+
+/* A numbered camera sheet doubles as a scrubber for the nine-shot plan. */
+#project[data-design='board'] {
+  --bg: #eeeadc;
+  --fg: #1f2421;
+  --accent: #b12a12;
+}
+[data-design='board'] .study {
+  background-image:
+    linear-gradient(#282b2110 1px, transparent 1px),
+    linear-gradient(90deg, #282b2110 1px, transparent 1px);
+  background-size: 27px 27px;
+}
+[data-design='board'] h3 {
+  transform: skewX(-9deg);
+}
+.board {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 4vw;
+  align-items: start;
+}
+.crop {
+  background-size: 300% 300%;
+  aspect-ratio: 16/9;
+  width: 100%;
+  outline: 2px solid var(--fg);
+}
+.panel h4 {
+  font: 700 18px monospace;
+  text-transform: uppercase;
+  margin: 16px auto 4px;
+}
+.panel input {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  rotate: 3deg;
+  margin-top: 5%;
+}
+.panels .crop[aria-pressed='true'] {
+  outline: 4px solid var(--accent);
+  outline-offset: 1px;
+}
+[data-design='board'] .part-2 {
+  background: #232822;
+  color: var(--bg);
+  --accent: #ffd2b1;
+}
+
+/* Two broadcast graphics share a single, skewed fight bill. */
+#project[data-design='arena'] {
+  --bg: #101010;
+  --accent: #ff7824;
+}
+[data-design='arena'] .part-0 {
+  background:
+    repeating-linear-gradient(120deg, #ffffff06 0 1px, transparent 1px 9px),
+    linear-gradient(115deg, #492312, #100e0b 49%, #272724);
+}
+[data-design='arena'] h3 {
+  transform: skewX(-12deg);
+  font-size: min(10vw, 15vh);
+  letter-spacing: -0.055em;
+}
+.ring {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  position: relative;
+}
+.ring .print {
+  position: relative;
+  transition:
+    opacity 0.28s,
+    translate 0.28s;
+}
+.ring .print:first-child {
+  color: var(--accent);
+  translate: 0 -4%;
+}
+.ring .print:last-child {
+  translate: 0 4%;
+}
+.ring .print img {
+  border-block: 3px solid currentColor;
+}
+.ring .print span {
+  text-transform: uppercase;
+  font: 700 13px monospace;
+  letter-spacing: 0.12em;
+}
+.ring[data-corner='0'] .print:last-child,
+.ring[data-corner='1'] .print:first-child {
+  opacity: 0.55;
+}
+.ring:after {
+  content: 'VS';
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -11deg;
+  font:
+    400 5vw Anton,
+    sans-serif;
+  color: var(--accent);
+  text-shadow: 3px 3px #000;
+  pointer-events: none;
+}
+[data-design='arena'] .outline {
+  margin-top: 5vh;
+}
+[data-design='arena'] .compare {
+  max-width: 1050px;
+  margin: auto;
+}
+/* A narrow line of amber connects the wardrobe to the illuminated set. */
+#project[data-design='prism'] {
+  --bg: #0e0e12;
+  --fg: #fff5e3;
+  --accent: #ffa052;
+}
+[data-design='prism'] .study h3 {
+  font:
+    400 min(6vw, 11vh)/1.07 'Bodoni Moda',
+    Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: -0.05em;
+}
+.diptych {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4vw;
+  text-align: left;
+  align-items: center;
+}
+.diptych .options {
+  justify-content: start;
+}
+[data-design='prism'] .part-0 {
+  background:
+    linear-gradient(90deg, #0e0e12 18%, #0e0e12cc 55%, #0e0e12a6),
+    url('/laura.jpg') center/cover;
+}
+[data-design='prism'] .part-0[data-look='1'] {
+  background: radial-gradient(ellipse at 75% 30%, #443222, transparent 58%);
+}
+.portraits {
+  box-shadow: 0 12px 60px #ff85281c;
+  border-top: 2px solid var(--accent);
+}
+.lamps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.9vw;
+  height: 10vw;
+  perspective: 70vw;
+}
+.lamps b {
+  display: block;
+  width: 6vw;
+  height: 5vw;
+  background: #39261d;
+  transform: rotateX(58deg) rotateZ(-29deg);
+  border: 1px solid #875c38;
+  box-shadow: -4px 5px #361606;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.lamps b.lit {
+  background: linear-gradient(130deg, #ff8727, #ffeab4);
+  border-color: #fff8df;
+  box-shadow:
+    -4px 6px #bf4a02,
+    0 0 34px #ff7215;
+}
+[data-design='prism'] input {
+  width: 70%;
+  margin: 2vh 0 6vh;
+}
+[data-design='prism'] .part-2 .print {
+  max-width: 980px;
+  margin: auto;
+}
+
+/* Prints on a winter stationery sheet. */
+#project[data-design='post'] {
+  --bg: #f9edcf;
+  --fg: #103f36;
+  --accent: #aa2c1f;
+}
+[data-design='post'] .study {
+  background: radial-gradient(#9b39251e 1px, transparent 1.6px) 0 0/19px 19px;
+}
+[data-design='post'] h3 {
+  font:
+    400 min(10vw, 15vh)/1.05 'Pinyon Script',
+    cursive;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.desk-art {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 5vw;
+  max-width: 1150px;
+  margin: auto;
+  align-items: center;
+  width: 100%;
+}
+.stack,
+.cards .print {
+  padding: 1.2vw;
+  background: #fffaf0;
+  box-shadow: 0 6px 20px #53362029;
+  rotate: -3deg;
+}
+.stack {
+  margin-bottom: 3vh;
+  border-top: 9px solid;
+  border-image: repeating-linear-gradient(
+      45deg,
+      #a23225 0 12px,
+      #fff 12px 24px,
+      #104f42 24px 36px,
+      #fff 36px 48px
+    )
+    9;
+}
+.labels h4 {
+  font:
+    italic 30px Georgia,
+    serif;
+}
+.labels .options {
+  flex-direction: column;
+}
+.labels button {
+  width: min(100%, 240px);
+  font-size: 16px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4vw;
+  margin: 7vh auto 5vh;
+  max-width: 1150px;
+}
+.cards .print:nth-child(even) {
+  rotate: 3deg;
+}
+
+/* Windling Meadow links each location to a production study. */
+#project[data-design='meadow'] {
+  --bg: #101737;
+  --fg: #f6f7df;
+  --accent: #d2ff5b;
+}
+[data-design='meadow'] .study {
+  background: radial-gradient(ellipse at 50% 45%, #273077, transparent 70%);
+}
+[data-design='meadow'] h3 {
+  font:
+    900 min(5.5vw, 9vh)/1.1 'Courier New',
+    monospace;
+  text-shadow: 4px 5px #5935c1;
+  letter-spacing: -0.06em;
+}
+.world {
+  position: relative;
+  width: min(100%, 86vh);
+  margin: auto;
+  border: 4px solid #aebafa;
+  box-shadow: 7px 8px #070d21;
+}
+.world img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.pin {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(34px, 3vw, 54px);
+  aspect-ratio: 1;
+  border: 3px solid #080d21;
+  background: var(--accent);
+  box-shadow: 3px 4px #080d21;
+  color: #080d21;
+  font: 900 15px monospace;
+}
+.pin:nth-of-type(1) {
+  left: 50%;
+  top: 23%;
+}
+.pin:nth-of-type(2) {
+  left: 32%;
+  top: 64%;
+}
+.pin:nth-of-type(3) {
+  left: 69%;
+  top: 55%;
+}
+#project .pin:hover {
+  color: #080d21;
+  background: white;
+}
+[data-design='meadow'] .options button {
+  border-radius: 0;
+  font: 700 14px monospace;
+}
+[data-design='meadow'] video {
+  height: 60svh;
+  max-width: 760px;
+  margin: auto;
+  border: 4px solid #aebafa;
+}
+[data-design='meadow'] .part-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-align: left;
+  gap: 2vw 5vw;
+}
+[data-design='meadow'] .part-2 > div:first-child {
+  align-self: end;
+}
+[data-design='meadow'] .part-2 .notes {
+  align-self: start;
+  margin: 0;
+}
+[data-design='meadow'] .compare {
+  grid-column: 2;
+  grid-row: 1/3;
+  max-width: min(100%, 40svh);
+  margin: auto;
+  border: 4px solid #aebafa;
+}
+.compare span {
+  color: white;
+}
+@media (max-width: 850px) {
+  .desk,
+  .diptych,
+  .desk-art,
+  .board,
+  .ring,
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .sleeve {
+    width: min(54vw, 34vh);
+    margin: 12px auto 16px 9%;
+  }
+  .sleeve strong {
+    font-size: min(9vw, 6vh);
+  }
+  .vinyl:before {
+    font-size: 9px;
+  }
+  .console h3 {
+    margin-bottom: 12px;
+  }
+  .console .options {
+    gap: 5px;
+  }
+  .console .options button {
+    width: calc((100% - 25px) / 6);
+  }
+  .console p {
+    min-height: 0;
+  }
+  .wave {
+    height: 46px;
+  }
+  .contact-sheet {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 10px;
+  }
+  .panels {
+    margin: 0 auto;
+    width: 86%;
+    rotate: 0;
+  }
+  .ring .print:first-child,
+  .ring .print:last-child {
+    translate: none;
+  }
+  .ring:after {
+    font-size: 38px;
+    top: 50%;
+  }
+  .ring .print span {
+    font-size: 11px;
+  }
+  [data-design='prism'] .study h3 {
+    font-size: clamp(42px, 11vw, 72px);
+  }
+  .lamps {
+    height: 18vw;
+  }
+  .lamps b {
+    height: 8vw;
+    width: 8vw;
+  }
+  [data-design='post'] h3 {
+    font-size: 17vw;
+  }
+  .labels .options {
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .labels button {
+    width: auto;
+    font-size: 12px;
+    padding: 10px;
+  }
+  .stack,
+  .cards .print {
+    padding: 10px;
+  }
+  .stack {
+    margin: 0;
+  }
+  [data-design='meadow'] h3 {
+    font-size: 9vw;
+  }
+  [data-design='meadow'] .part-2 {
+    display: block;
+  }
+  [data-design='meadow'] .compare {
+    margin: 22px auto;
+  }
+  .world {
+    margin: 0 auto;
+  }
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 13px monospace;
+}
+.transport button {
+  padding: 10px 0;
+}
+.transport button:first-child {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 40px;
+  padding: 12px 18px;
+  font:
+    800 14px 'Manrope Variable',
+    sans-serif;
+}
+#project .transport button:first-child:hover {
+  background: #fff6e3;
+  color: var(--bg);
+}
+.transport button:last-child {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#project-title:before {
+  content: 'Behind the scenes';
+  display: block;
+  font: 700 10px/1.6 monospace;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 390px) {
+  .transport {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .transport button:first-child {
+    font-size: 12px;
+    padding: 12px;
+  }
+}
+@media (max-width: 350px) {
+  #project-title:before {
+    font-size: 8px;
+  }
+}

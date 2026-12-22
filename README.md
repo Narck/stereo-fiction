@@ -53,3 +53,19 @@ in sync when changing it.
 - Try the arrow keys and the thumbnail strip after Studio.
 - Play a portrait film and a landscape film. Close each and check that sound stops.
 - Enable reduced motion and reload. All sections should remain readable without animation.
+
+## Behind the scenes
+
+The gallery loads the chapter viewer on demand. A film’s `design` in
+`production.json` selects the chapter renderers in `editions.js` and the
+matching styles in `editions.css`. For a simple photo essay, omit the design
+and provide a title, notes and captioned images for each chapter.
+
+Keep chapter indices stable when changing the reading order. Pomzilla opens
+on its storyboard while links from the main gallery still use the original
+chapter numbers. Check the three gallery links after changing a story.
+
+The six Twenty Eleven excerpts are 32 seconds long. Each entry in
+`peaks.json` stores 96 normalized RMS values from equal intervals of the
+corresponding mono recording. Update the values when replacing a take and
+keep the recordings aligned so listeners can switch at the same timestamp.

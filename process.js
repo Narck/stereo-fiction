@@ -1,129 +1,146 @@
 import { gsap } from 'gsap'
 import production from './production.json'
+import { add, grid, reduce } from './studies.js'
+import { designs } from './editions.js'
 import './process.css'
+import './editions.css'
 
 const project = document.querySelector('#project')
-const still = document.querySelector('#still')
-const find = (selector) => project.querySelector(selector)
+const find = (s) => project.querySelector(s)
 const material = find('.material')
 const tabs = find('.chapters')
-const media = (file) => '/process/' + file
-
-function add(parent, tag, text) {
-  const node = document.createElement(tag)
-  if (text) node.textContent = text
-  parent.append(node)
-  return node
-}
 
 function pauseStudies(except) {
   material.querySelectorAll('audio,video').forEach((item) => {
     if (item !== except) item.pause()
   })
 }
-
-// Play events don't bubble. Capture them so a new mix always stops the previous take.
-material.addEventListener('play', (event) => pauseStudies(event.target), true)
+material.addEventListener('play', (e) => pauseStudies(e.target), true)
+// The dialog scrolls independently of the film gallery. Read only its own
+// scroll position and keep the chapter controls outside animated elements.
+function bindMotion(section, design) {
+  if (reduce.matches) return null
+  const tl = gsap.timeline({
+    paused: true,
+    defaults: { ease: 'none', duration: 1 },
+  })
+  const paths = {
+    record: ['.sleeve,.contact-sheet .print', -5, 0],
+    board: ['.panels,.stills .print', 3, -3],
+    arena: ['.ring .print,.lineup', 6, 0],
+    prism: ['.portraits,.stills .print', -3, 0],
+    post: ['.stack,.cards .print', 4, 4],
+    meadow: ['.world', 0, 0],
+  }
+  const [selector, x, turn] = paths[design] ?? ['.print', 0, 0]
+  section.querySelectorAll(selector).forEach((node, i) => {
+    const side = i % 2 ? -1 : 1
+    const tilt = Number(gsap.getProperty(node, 'rotation'))
+    tl.fromTo(
+      node,
+      { xPercent: side * x, yPercent: 6, rotation: tilt + side * turn },
+      { xPercent: -side * x, yPercent: -6, rotation: tilt - side * turn },
+      0,
+    )
+  })
+  const title = section.querySelector('h3')
+  if (title) tl.fromTo(title, { yPercent: 25 }, { yPercent: -25 }, 0)
+  return tl
+}
+let motions = []
 find('.dismiss').onclick = () => project.close()
 project.onclose = () => {
   pauseStudies()
+  motions.forEach((t) => t?.kill())
+  motions = []
+  project.onscroll = null
   material.replaceChildren()
-}
-still.querySelector('button').onclick = () => still.close()
-still.querySelector('img').onclick = () => still.close()
-
-function gallery(images) {
-  const grid = add(material, 'div')
-  grid.className = 'stills'
-  for (const { file, caption } of images) {
-    const button = add(grid, 'button')
-    const img = add(button, 'img')
-    img.loading = 'lazy'
-    img.alt = ''
-    img.src = media(file)
-    add(button, 'span', caption)
-    button.onclick = () => {
-      const large = still.querySelector('img')
-      large.alt = caption
-      large.src = img.src
-      still.querySelector('#caption').textContent = caption
-      still.showModal()
-    }
-  }
+  tabs.replaceChildren()
 }
 
-function compare(files) {
-  const box = add(material, 'div')
-  box.className = 'compare'
-  files.forEach((file, i) => {
-    const image = add(box, 'img')
-    image.alt = i ? 'After grading' : 'Original shot'
-    image.src = media(file)
-  })
-  add(box, 'span', 'Raw')
-  add(box, 'span', 'Processed')
-  const slider = add(box, 'input')
-  slider.type = 'range'
-  slider.ariaLabel = 'Compare raw and processed frames'
-  slider.oninput = () => box.style.setProperty('--split', slider.value + '%')
-}
-
-function showChapter(chapter, index) {
-  pauseStudies()
-  material.replaceChildren()
-  Array.from(tabs.children).forEach((tab, i) =>
-    tab.setAttribute('aria-pressed', String(i === index)),
-  )
-  if (chapter.images.length) gallery(chapter.images)
-  add(material, 'p', chapter.notes)
-  chapter.audio?.forEach(({ file, title, notes }, i) => {
-    const take = add(material, 'article')
-    add(take, 'h3', '0' + (i + 1) + ' / ' + title)
-    add(take, 'p', notes)
-    const audio = add(take, 'audio')
-    audio.ariaLabel = title
-    audio.controls = true
-    audio.preload = 'none'
-    audio.src = media(file)
-  })
-  if (chapter.clip) {
-    const video = add(material, 'video')
-    video.playsInline = video.muted = video.loop = video.controls = true
-    video.preload = 'metadata'
-    video.src = media(chapter.clip)
-  }
-  if (chapter.comparison) compare(chapter.comparison)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    gsap.fromTo(
-      material,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.32, overwrite: true },
-    )
-}
-
-export function openProject(film, play, chapter = 0) {
-  const entry = production[film.file]
+export function openProject(film, play, chapter) {
+  const entry = production[film.file] ?? { chapters: [] }
+  const { design, chapters } = entry
+  project.dataset.design = design ?? 'default'
   find('#project-title').textContent = film.title
-  find('.byline span').textContent = film.type
-  find('time').textContent = film.time
+  find('.byline').textContent = film.type + '  /  ' + film.time
   find('.synopsis').textContent = film.description
-  find('.roles').textContent = entry?.roles ?? ''
-  find('.poster img').src =
-    film.file === 'rose64-final.mp4' ? media('portrait.jpg') : '/' + film.image
-  find('.poster').onclick = () => {
-    pauseStudies()
-    play(film)
-  }
+  find('.roles').textContent = entry.roles ?? ''
+  project.querySelectorAll('.screening').forEach(
+    (button) =>
+      (button.onclick = () => {
+        pauseStudies()
+        play(film)
+      }),
+  )
   tabs.replaceChildren()
   material.replaceChildren()
-  entry?.chapters.forEach((chapter, i) => {
-    const tab = add(tabs, 'button', chapter.title)
-    tab.onclick = () => showChapter(chapter, i)
-  })
+  // Keep the original chapter keys for links from the main gallery even
+  // when a story opens on a later stage of production.
+  const order = design === 'board' ? [1, 0, 2] : chapters.map((_, i) => i)
+  const sections = new Map()
+  function jump(key, instant = false) {
+    const target = sections.get(key)
+    if (!target) return
+    const top = target.offsetTop - find('.project-top').offsetHeight
+    project.scrollTo({
+      top,
+      behavior: instant || reduce.matches ? 'instant' : 'smooth',
+    })
+  }
+  for (const key of order) {
+    const data = chapters[key]
+    const section = add(material, 'section', 'study part-' + key)
+    section.ariaLabel = data.title
+    sections.set(key, section)
+    const tab = add(tabs, 'button', '', data.title)
+    tab.onclick = () => jump(key)
+    const render = designs[design]?.[key]
+    if (render) render(section, data, jump)
+    else {
+      add(section, 'h3', '', data.title)
+      grid(section, data.images)
+    }
+    add(section, 'p', 'notes', data.notes)
+  }
   project.showModal()
   project.scrollTop = 0
-  tabs.children[chapter]?.click()
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  motions = order.map((key) => bindMotion(sections.get(key), design))
+  let current = -1
+  function update() {
+    const anchor = project.scrollTop + project.clientHeight * 0.42
+    let visible = 0
+    order.forEach((key, i) => {
+      const section = sections.get(key)
+      if (section.offsetTop <= anchor) visible = i
+      if (motions[i]) {
+        const distance =
+          project.scrollTop + project.clientHeight - section.offsetTop
+        motions[i].progress(
+          gsap.utils.clamp(
+            0,
+            1,
+            distance / (section.offsetHeight + project.clientHeight),
+          ),
+        )
+      }
+    })
+    if (visible === current) return
+    current = visible
+    Array.from(tabs.children).forEach((tab, i) =>
+      tab.setAttribute('aria-pressed', String(i === visible)),
+    )
+    const button = tabs.children[visible]
+    if (button)
+      tabs.scrollLeft =
+        button.offsetLeft -
+        tabs.offsetLeft -
+        (tabs.clientWidth - button.offsetWidth) / 2
+  }
+  project.onscroll = update
+  jump(chapter, true)
+  update()
+  if (!reduce.matches)
     gsap.fromTo(
       project,
       { clipPath: 'inset(0 0 100%)' },

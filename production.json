@@ -109,7 +109,8 @@
           }
         ]
       }
-    ]
+    ],
+    "design": "record"
   },
   "1.mp4": {
     "roles": "Creative Direction · Character Adaptation · Storyboarding · Action Direction",
@@ -152,7 +153,8 @@
           }
         ]
       }
-    ]
+    ],
+    "design": "board"
   },
   "2.mp4": {
     "roles": "Creative Direction · Music Production · Art Direction · Motion Graphics · Editing",
@@ -199,7 +201,8 @@
           }
         ]
       }
-    ]
+    ],
+    "design": "arena"
   },
   "3.mp4": {
     "roles": "Creative Direction · Styling · Songwriting · Performance Direction",
@@ -242,7 +245,8 @@
           }
         ]
       }
-    ]
+    ],
+    "design": "prism"
   },
   "4.mp4": {
     "roles": "Creative Direction · Character Design · Animation · Storytelling · Sound Design",
@@ -287,7 +291,8 @@
           }
         ]
       }
-    ]
+    ],
+    "design": "post"
   },
   "rose64-final.mp4": {
     "roles": "Creative Direction · World Building · VFX · Original Score · Sound Design",
@@ -321,6 +326,7 @@
           "grade.jpg"
         ]
       }
-    ]
+    ],
+    "design": "meadow"
   }
 }
