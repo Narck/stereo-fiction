@@ -10,6 +10,19 @@ Push to `main` to build and publish `dist/` on GitHub Pages. Check the
 Publish portfolio run in Actions before opening the [live site](https://narck.github.io/stereo-fiction/).
 Keep media paths relative to `public/` without a leading slash.
 
+## Portfolio
+
+Share `/portfolio/` for the short version. The home page and portfolio build
+together. Deploy the entire `dist/` directory so the nested page can reach
+the shared assets one level up.
+
+The selection in `portfolio/portfolio.js` sets the order independently of
+the home page. Each preview specifies its caption, an image stem from
+`public/process/`, a zero-based chapter number and an optional variation.
+Film descriptions and production credits come from the same files as the
+home page. Keep silent hover cuts under `public/clips/` with the same names
+as the films. ROSE64 uses its motion tracking sample instead.
+
 ## Changing the programme
 
 Add the poster and video to `public/` and duplicate an entry in `films.json`.
