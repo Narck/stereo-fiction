@@ -35,6 +35,13 @@ function screen(i) {
   const layer = document.createElement('div')
   layer.className = 'layer'
   const img = new Image()
+  if (films[i]?.srcset) {
+    // Cover crops the sides on portrait screens. Match the preload to the
+    // width of the uncropped frame, including the shorter mobile backdrop.
+    img.sizes = document.querySelector('link[imagesizes]').imageSizes
+    img.srcset = films[i].srcset
+    img.addEventListener('error', () => img.removeAttribute('srcset'), { once: true })
+  }
   img.src = '/' + (films[i]?.image ?? films[0].thumbnail ?? films[0].image)
   img.alt = ''
   layer.append(img)

@@ -9,7 +9,13 @@
       content="Films, music and character design by Jeff, creative director and music producer in North Carolina."
     />
     <title>Stereo Fiction — Selected Films</title>
-    <link rel="preload" as="image" href="/cover.webp" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/cover-hd.avif 1920w, /cover-qhd.avif 2560w, /cover-4k.avif 3840w"
+      imagesizes="(max-width: 800px) and (orientation: portrait) 146vh, max(100vw, 177.77vh)"
+    />
     <link rel="icon" href="/eye.svg" />
     <script type="module" src="/main.js"></script>
   </head>
