@@ -35,7 +35,7 @@ function screen(i) {
   const layer = document.createElement('div')
   layer.className = 'layer'
   const img = new Image()
-  img.src = '/' + (films[i]?.image ?? '0.jpg')
+  img.src = '/' + (films[i]?.image ?? films[0].thumbnail ?? films[0].image)
   img.alt = ''
   layer.append(img)
   if (!reduce.matches) {

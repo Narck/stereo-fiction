@@ -4,8 +4,8 @@
     "type": "Music video · The Butts",
     "time": "01:35",
     "description": "A fictional Seattle grunge band with an original song, a distinct visual identity and a live performance that feels pulled from the early 2000s.",
-    "image": "cover.jpg",
-    "thumbnail": "0.jpg",
+    "image": "cover.webp",
+    "thumbnail": "preview-0.webp",
     "file": "0.mp4"
   },
   {
@@ -14,7 +14,8 @@
     "time": "02:02",
     "description": "A minimalist music video built around a single performance. Ivory satin, illuminated glass and a seemingly infinite black environment keep the focus on the artist and the music.",
     "image": "laura.jpg",
-    "file": "3.mp4"
+    "file": "3.mp4",
+    "thumbnail": "preview-3.webp"
   },
   {
     "title": "Pomzilla",
@@ -22,7 +23,8 @@
     "time": "00:14",
     "description": "A crossover between two unlikely opponents, reimagined through the rubber suits, miniature landscapes and practical effects aesthetic of classic Japanese monster cinema.",
     "image": "1.jpg",
-    "file": "1.mp4"
+    "file": "1.mp4",
+    "thumbnail": "preview-1.webp"
   },
   {
     "title": "ROSE64",
@@ -30,7 +32,8 @@
     "time": "00:56",
     "description": "Rose brings a live-action look to a world built around the visual limitations of 1990s video games. Practical textures, low-poly environments and an original soundtrack bring the nostalgia of the Nintendo 64 era into a cinematic setting.",
     "image": "rose.webp",
-    "file": "rose64-final.mp4"
+    "file": "rose64-final.mp4",
+    "thumbnail": "preview-rose64-final.webp"
   },
   {
     "title": "Butt Mog",
@@ -38,7 +41,8 @@
     "time": "00:33",
     "description": "An underground competition with an absurd premise, treated with the complete seriousness of a championship fight. Inspired by the cinematography and atmosphere of Fight Club.",
     "image": "2.jpg",
-    "file": "2.mp4"
+    "file": "2.mp4",
+    "thumbnail": "preview-2.webp"
   },
   {
     "title": "Wishmas",
@@ -46,6 +50,7 @@
     "time": "00:40",
     "description": "An animated holiday campaign following Wishy and Pip through a series of Christmas adventures. Fifty short films exploring four distinct animation styles, produced over 19 days.",
     "image": "4.jpg",
-    "file": "4.mp4"
+    "file": "4.mp4",
+    "thumbnail": "preview-4.webp"
   }
 ]
