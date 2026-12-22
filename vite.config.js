@@ -19,6 +19,17 @@ export default defineConfig({
       name: 'portfolio-directory',
       configureServer: portfolioRoute,
       configurePreviewServer: portfolioRoute,
+      // Vite rewrites the module tags in production. Keep the first paint
+      // behind the entry module so the transition captures the built gallery.
+      transformIndexHtml: {
+        order: 'post',
+        handler(html) {
+          return html.replace(
+            /<script type="module" crossorigin /g,
+            '<script type="module" blocking="render" crossorigin ',
+          )
+        },
+      },
     },
   ],
   build: {

@@ -314,9 +314,9 @@ window.addEventListener('scroll', sectionState, { passive: true })
 window.addEventListener('resize', sectionState)
 sectionState()
 
-if (!reduce.matches) {
+if (!returning && !reduce.matches) {
   gsap
-    .timeline({ delay: returning ? 0.22 : 0, defaults: { ease: 'power3.out' } })
+    .timeline({ defaults: { ease: 'power3.out' } })
     .from(
       '#selected svg',
       { scale: 0, rotation: -100, duration: 0.6, transformOrigin: '50% 50%' },
