@@ -159,7 +159,6 @@ $('#return').onclick = $('#home').onclick = () => go(-1)
 $('#enter').onclick = $('#work').onclick = () => go(0)
 $('#about').onclick = () => go(studio)
 $('#contact-link').onclick = () => go(studio + 1)
-$('#making').onclick = () => behindScenes(films[index] ?? films[0])
 $('#copy-email').onclick = async () => {
   const link = $('#email')
   try {
