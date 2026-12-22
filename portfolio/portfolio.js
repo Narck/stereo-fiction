@@ -281,13 +281,10 @@ for (const [file, ...samples] of selection) {
   add(meta, 'span', '', film.time)
   add(info, 'p', 'summary', film.description)
   add(info, 'p', 'credit-line', item.roles)
-  const behind = add(info, 'button', 'process-link', 'Behind the scenes ↗')
-  behind.setAttribute('aria-haspopup', 'dialog')
-  behind.onclick = () => behindScenes(film)
   const strip = add(info, 'div', 'samples')
   samples.forEach((s) => preview(strip, film, s))
   row.onclick = (event) => {
-    if (event.target.closest('.sample, .process-link')) return
+    if (event.target.closest('.sample')) return
     if (event.target.closest('.lead') || !window.getSelection().toString())
       play(film)
   }

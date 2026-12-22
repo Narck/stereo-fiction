@@ -331,27 +331,6 @@ dialog[data-closing] {
 .case-header .dismiss:hover {
   color: var(--gold);
 }
-.process-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  border: 1px solid currentColor;
-  border-radius: 60px;
-  padding: 10px 16px;
-  font:
-    800 clamp(12px, 1vw, 16px)/1.15 'Manrope Variable',
-    sans-serif;
-  white-space: nowrap;
-}
-.process-link:hover {
-  background: var(--gold);
-  color: #110e09;
-  border-color: var(--gold);
-}
-.info .process-link {
-  margin-bottom: 14px;
-}
 .info .credit-line {
   margin-bottom: 12px;
 }
