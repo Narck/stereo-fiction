@@ -11,6 +11,7 @@ const $ = (selector) => document.querySelector(selector)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const number = (n) => String(n).padStart(2, '0')
 const studio = films.length
+document.documentElement.style.setProperty('--films', studio)
 const player = $('dialog')
 const video = $('video')
 let index = 0
@@ -21,7 +22,7 @@ const thumbs = films.map((film, i) => {
   const button = document.createElement('button')
   button.ariaLabel = film.title
   const image = new Image()
-  image.src = '/' + (i === 0 ? '0.jpg' : film.image)
+  image.src = '/' + (film.thumbnail ?? film.image)
   image.alt = ''
   button.append(image)
   button.onclick = () => go(i)

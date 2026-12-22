@@ -261,7 +261,7 @@ footer {
   gap: 0.65vw;
 }
 #strip button {
-  width: 6vw;
+  width: min(6vw, calc(41vw / var(--films) - 0.8vw));
   aspect-ratio: 1.55;
   border-radius: 4px;
   opacity: 0.68;
@@ -491,7 +491,7 @@ video {
     width: 100%;
   }
   #strip button {
-    width: 13vw;
+    width: min(13vw, calc(88vw / var(--films) - 1.6vw));
     max-height: 7vh;
   }
   .count {
