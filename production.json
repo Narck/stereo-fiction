@@ -319,7 +319,7 @@
       },
       {
         "title": "Before & after",
-        "notes": "Drag the divider to compare the hillside texture and Rose’s skin tone before and after the color grade.",
+        "notes": "Move the pointer or swipe across the frame to compare the hillside texture and Rose’s skin tone before and after the color grade.",
         "images": [],
         "comparison": [
           "raw.jpg",

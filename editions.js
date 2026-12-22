@@ -221,7 +221,7 @@ function weighIn(section, { images }) {
   )
 }
 function broadcast(section, { images }) {
-  heading(section, 'Opening shot   /   Drag to compare', 'On air')
+  heading(section, 'Opening shot   /   Move to compare', 'On air')
   compare(section, images)
 }
 
@@ -317,7 +317,7 @@ function tracking(section, { clip }) {
 }
 function grading(section, { comparison }) {
   const words = add(section, 'div')
-  heading(words, 'Scene D   /   Drag to compare', 'Before & after')
+  heading(words, 'Scene D   /   Move to compare', 'Before & after')
   compare(
     section,
     comparison.map((file, i) => ({ file, caption: i ? 'Processed' : 'Raw' })),

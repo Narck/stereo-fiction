@@ -68,8 +68,24 @@ export function compare(parent, pair) {
   const box = add(parent, 'div', 'compare')
   pair.forEach((item) => picture(box, item))
   pair.forEach((item) => add(box, 'span', '', item.caption))
+  const divider = add(box, 'div', 'divider')
+  divider.ariaHidden = 'true'
   const slider = add(box, 'input')
   slider.type = 'range'
   slider.ariaLabel = 'Compare ' + pair.map((item) => item.caption).join(' and ')
   slider.oninput = () => box.style.setProperty('--split', slider.value + '%')
+  // Measure the input inside the frame border. The clip, line and handle
+  // share this coordinate even at the ends of the native range.
+  function followMouse(event) {
+    if (event.pointerType !== 'mouse') return
+    const { left, width } = slider.getBoundingClientRect()
+    const percent = gsap.utils.clamp(
+      0,
+      100,
+      ((event.clientX - left) / width) * 100,
+    )
+    slider.value = percent
+    box.style.setProperty('--split', percent + '%')
+  }
+  slider.onpointerenter = slider.onpointermove = followMouse
 }
