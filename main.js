@@ -40,7 +40,9 @@ function screen(i) {
     // width of the uncropped frame, including the shorter mobile backdrop.
     img.sizes = document.querySelector('link[imagesizes]').imageSizes
     img.srcset = films[i].srcset
-    img.addEventListener('error', () => img.removeAttribute('srcset'), { once: true })
+    img.addEventListener('error', () => img.removeAttribute('srcset'), {
+      once: true,
+    })
   }
   img.src = '/' + (films[i]?.image ?? films[0].thumbnail ?? films[0].image)
   img.alt = ''
@@ -81,7 +83,8 @@ const caption = () => (index === studio ? $('#studio') : $('#feature'))
 // Finish a pending cut before accepting a direct jump from the filmstrip.
 // This keeps exactly one outgoing frame, even when several thumbnails are tapped.
 function go(i, direction = Math.sign(i - index)) {
-  if (i === index || player.open || $('main').inert) return
+  if (i === index || document.querySelector('dialog[open]') || $('main').inert)
+    return
   transition?.progress(1)
   const old = active
   const outgoing = caption()
@@ -146,7 +149,12 @@ $('#explore').onclick = $('#next').onclick = () => step(1)
 // settles, so one flick never skips the next film.
 let armed = true
 function flick(direction) {
-  if (!armed || transition?.isActive() || player.open) return
+  if (
+    !armed ||
+    transition?.isActive() ||
+    document.querySelector('dialog[open]')
+  )
+    return
   armed = false
   step(direction)
 }
@@ -167,7 +175,13 @@ Observer.create({
   onStop: () => (armed = true),
 })
 window.addEventListener('keydown', (e) => {
-  if (player.open || e.ctrlKey || e.metaKey || e.altKey) return
+  if (
+    document.querySelector('dialog[open]') ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey
+  )
+    return
   if ($('main').inert) {
     if (e.key === 'Escape') opening.progress(1)
     return
@@ -178,7 +192,18 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'End') go(studio)
 })
 
+async function behindScenes(film) {
+  if (!film) return
+  const { openProject } = await import('./process.js')
+  if (player.open) player.close()
+  openProject(film, play)
+}
+$('.actions .process-link').onclick = () => behindScenes(films[index])
+
 function play(film) {
+  const link = $('#player .process-link')
+  link.hidden = !films.includes(film) || $('#project').open
+  link.onclick = () => behindScenes(film)
   $('#film-title').textContent = film.title
   $('#credit').textContent = film.type
   $('.details p').textContent = film.description
@@ -208,7 +233,12 @@ player.onclose = () => {
 $('#lockup').innerHTML = logo
 $('.spark path').setAttribute('pathLength', 1)
 window.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || reduce.matches || player.open) return
+  if (
+    event.pointerType !== 'mouse' ||
+    reduce.matches ||
+    document.querySelector('dialog[open]')
+  )
+    return
   gsap.to(active.firstChild, {
     xPercent: 1.8 * (0.5 - event.clientX / innerWidth),
     yPercent: 1.8 * (0.5 - event.clientY / innerHeight),

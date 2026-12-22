@@ -52,9 +52,14 @@
             </svg>
           </div>
         </div>
-        <button class="watch">
-          <span><i></i></span>Watch film
-        </button>
+        <div class="actions">
+          <button class="watch">
+            <span><i></i></span>Watch film
+          </button>
+          <button class="process-link" aria-haspopup="dialog">
+            Behind the scenes ↗
+          </button>
+        </div>
       </section>
       <section id="studio" tabindex="0" hidden>
         <div class="meta">Independent creative studio</div>
@@ -88,16 +93,50 @@
         </button>
       </footer>
     </main>
-    <dialog aria-labelledby="film-title">
+    <dialog id="player" aria-labelledby="film-title">
       <button id="close" aria-label="Close player">×</button>
       <video controls playsinline></video>
       <div class="details">
         <div>
           <h2 id="film-title"></h2>
           <div id="credit"></div>
+          <button class="process-link" aria-haspopup="dialog">
+            Behind the scenes ↗
+          </button>
         </div>
         <p></p>
       </div>
+    </dialog>
+    <dialog id="project" aria-labelledby="project-title">
+      <div class="project-top">
+        <span class="meta">Behind the scenes</span>
+        <button class="dismiss" aria-label="Close project" autofocus>×</button>
+      </div>
+      <div class="spread">
+        <div class="lead">
+          <h2 id="project-title"></h2>
+          <button class="poster">
+            <img alt="" />
+            <span>▶ &nbsp; Watch film</span>
+          </button>
+        </div>
+        <div class="process-copy">
+          <div class="byline"><span></span><time></time></div>
+          <p class="synopsis"></p>
+          <p class="roles"></p>
+          <div
+            class="chapters"
+            role="group"
+            aria-label="Production chapters"
+          ></div>
+          <div class="material"></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="still" aria-labelledby="caption">
+      <button class="dismiss" aria-label="Close image">×</button>
+      <img alt="" />
+      <div id="caption"></div>
     </dialog>
   </body>
 </html>

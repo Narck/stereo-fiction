@@ -579,3 +579,29 @@ video {
     transition: none !important;
   }
 }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 48px);
+}
+.process-link {
+  padding: 8px 0;
+  border-bottom: 1px solid #fff6e377;
+  font-size: clamp(13px, 1vw, 17px);
+}
+#player .process-link {
+  margin-top: 8px;
+  color: var(--gold);
+}
+@media (max-width: 380px) {
+  .actions {
+    gap: 15px;
+  }
+  .actions .watch {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .process-link {
+    font-size: 12px;
+  }
+}

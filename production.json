@@ -1,0 +1,326 @@
+{
+  "0.mp4": {
+    "roles": "Creative Direction · Character Design · Songwriting · Music Production · Editing",
+    "chapters": [
+      {
+        "title": "Song evolution",
+        "notes": "The opening riff took about 20 tries. Across 53 takes and a change of singer, it stayed in the song. Listen to the first 32 seconds of five working versions and the final mix.",
+        "images": [],
+        "audio": [
+          {
+            "file": "1.mp3",
+            "title": "The guitar hook",
+            "notes": "About 20 attempts went into the opening motif. The early arrangement pairs a male vocal with heavily distorted guitar."
+          },
+          {
+            "file": "2.mp3",
+            "title": "Building the song",
+            "notes": "Resampling the intro carried the riff into the verses. The vocal still leaned too heavily on shouting."
+          },
+          {
+            "file": "3.mp3",
+            "title": "Finding Roxy",
+            "notes": "A female lead changed the character of the band. Selected vocal fragments shaped the tone and delivery."
+          },
+          {
+            "file": "4.mp3",
+            "title": "Chorus timing",
+            "notes": "A new vocal arrangement shifted the phrasing of the chorus against the guitar."
+          },
+          {
+            "file": "5.mp3",
+            "title": "The pre-mix",
+            "notes": "Verses from earlier takes meet the chorus from concept four. Lighter saturation and compression left room for the mix."
+          },
+          {
+            "file": "final.mp3",
+            "title": "Final mix and master",
+            "notes": "New samples replaced the drums, with the original stem underneath for room sound. The final pass tightened the stops and added guitar fills."
+          }
+        ]
+      },
+      {
+        "title": "Roxy",
+        "notes": "Four early performance studies helped define Roxy’s stance and stage presence. Face studies narrowed the variations to one consistent lead singer.",
+        "images": [
+          {
+            "file": "study0.jpg",
+            "caption": "First bass study"
+          },
+          {
+            "file": "study1.jpg",
+            "caption": "Vocal performance"
+          },
+          {
+            "file": "study2.jpg",
+            "caption": "Stage lighting"
+          },
+          {
+            "file": "study3.jpg",
+            "caption": "Wardrobe"
+          },
+          {
+            "file": "study4.jpg",
+            "caption": "Face construction"
+          },
+          {
+            "file": "roxy.jpg",
+            "caption": "Face iterations"
+          },
+          {
+            "file": "study5.jpg",
+            "caption": "Character reference"
+          },
+          {
+            "file": "band.jpg",
+            "caption": "Final performance"
+          }
+        ]
+      },
+      {
+        "title": "Camera staging",
+        "notes": "The staging plan maps the room and the camera positions around the band. The finished edit cuts between performers in time with their individual parts.",
+        "images": [
+          {
+            "file": "shots.jpg",
+            "caption": "Camera staging plan"
+          },
+          {
+            "file": "band.jpg",
+            "caption": "Roxy on stage"
+          }
+        ]
+      },
+      {
+        "title": "Overlays",
+        "notes": "A clean drum shot, the isolated graphic layer and the final treatment at the same beat.",
+        "images": [
+          {
+            "file": "drumraw.jpg",
+            "caption": "Original footage"
+          },
+          {
+            "file": "ink.jpg",
+            "caption": "Isolated graphics"
+          },
+          {
+            "file": "inkfinal.jpg",
+            "caption": "Finished frame"
+          }
+        ]
+      }
+    ]
+  },
+  "1.mp4": {
+    "roles": "Creative Direction · Character Adaptation · Storyboarding · Action Direction",
+    "chapters": [
+      {
+        "title": "Character adaptation",
+        "notes": "A scuffed finish and the proportions of a performer in a rubber suit bring Pomni into the world of classic Toho films.",
+        "images": [
+          {
+            "file": "p1.jpg",
+            "caption": "Character reference"
+          },
+          {
+            "file": "p0.jpg",
+            "caption": "Costume adaptation"
+          }
+        ]
+      },
+      {
+        "title": "Storyboard",
+        "notes": "Nine panels planned the fight from landing to throw. A single render produced the 14-second fan film with no post-production.",
+        "images": [
+          {
+            "file": "p2.jpg",
+            "caption": "Nine-shot storyboard"
+          }
+        ]
+      },
+      {
+        "title": "Finished shots",
+        "notes": "A low camera angle and clouds of dust give the impact its scale.",
+        "images": [
+          {
+            "file": "landing.jpg",
+            "caption": "The landing"
+          },
+          {
+            "file": "throw.jpg",
+            "caption": "The throw"
+          }
+        ]
+      }
+    ]
+  },
+  "2.mp4": {
+    "roles": "Creative Direction · Music Production · Art Direction · Motion Graphics · Editing",
+    "chapters": [
+      {
+        "title": "Fighter intros",
+        "notes": "Each cut started as a separate shot. Matching the faces, lighting and color kept both fighters in the same arena. The introductions pair their names and nicknames with contrasting graphics.",
+        "images": [
+          {
+            "file": "aspen.jpg",
+            "caption": "Aspen’s introduction"
+          },
+          {
+            "file": "vesper.jpg",
+            "caption": "Vesper’s introduction"
+          }
+        ]
+      },
+      {
+        "title": "Character sheets",
+        "notes": "The wardrobe and facial references for Aspen and Vesper carry through to their fighter introductions.",
+        "images": [
+          {
+            "file": "aspenref.jpg",
+            "caption": "Aspen"
+          },
+          {
+            "file": "vesperref.jpg",
+            "caption": "Vesper"
+          }
+        ]
+      },
+      {
+        "title": "Opening shot",
+        "notes": "The arena name and lyrics turn the walk-in into a broadcast. The original track combines stems from 22 versions of the song.",
+        "images": [
+          {
+            "file": "mograw.jpg",
+            "caption": "Original render"
+          },
+          {
+            "file": "mogfinal.jpg",
+            "caption": "Finished opening"
+          }
+        ]
+      }
+    ]
+  },
+  "3.mp4": {
+    "roles": "Creative Direction · Styling · Songwriting · Performance Direction",
+    "chapters": [
+      {
+        "title": "Styling",
+        "notes": "An existing fan character inspired Laura’s look. Laura’s ivory satin and Michael’s black suit share one accent color. An orange streak in her hair echoes his tie and the light from the blocks.",
+        "images": [
+          {
+            "file": "ivory.jpg",
+            "caption": "Laura"
+          },
+          {
+            "file": "study6.jpg",
+            "caption": "Michael"
+          }
+        ]
+      },
+      {
+        "title": "Set design",
+        "notes": "The set starts with one translucent block. Repeating it creates a path through the darkness.",
+        "images": [
+          {
+            "file": "study7.jpg",
+            "caption": "Glass study"
+          },
+          {
+            "file": "chain.jpg",
+            "caption": "Chain of light"
+          }
+        ]
+      },
+      {
+        "title": "Performance",
+        "notes": "The song went through about 20 versions. Isolating each vocal line helped match Laura’s movements to the words. The typography, placement and color follow the timing of her performance.",
+        "images": [
+          {
+            "file": "light.jpg",
+            "caption": "Laura’s performance"
+          }
+        ]
+      }
+    ]
+  },
+  "4.mp4": {
+    "roles": "Creative Direction · Character Design · Animation · Storytelling · Sound Design",
+    "chapters": [
+      {
+        "title": "Character design",
+        "notes": "A voice note set the brief for one or two cartoons a day about the joy of giving. These studies explore how Wishy could carry the story across different animation styles. Character sheets kept Wishy and Pip recognizable from one style to the next.",
+        "images": [
+          {
+            "file": "vintage.jpg",
+            "caption": "Vintage cartoon"
+          },
+          {
+            "file": "modern.jpg",
+            "caption": "Modern 3D"
+          },
+          {
+            "file": "puppet.jpg",
+            "caption": "Puppet study"
+          }
+        ]
+      },
+      {
+        "title": "Campaign frames",
+        "notes": "The featured film introduces the campaign. These frames come from the individual holiday shorts.",
+        "images": [
+          {
+            "file": "w0.jpg",
+            "caption": "Vintage cartoon"
+          },
+          {
+            "file": "w1.jpg",
+            "caption": "Midcentury cartoon"
+          },
+          {
+            "file": "w3.jpg",
+            "caption": "Modern 3D"
+          },
+          {
+            "file": "w4.jpg",
+            "caption": "Puppet animation"
+          }
+        ]
+      }
+    ]
+  },
+  "rose64-final.mp4": {
+    "roles": "Creative Direction · World Building · VFX · Original Score · Sound Design",
+    "chapters": [
+      {
+        "title": "World design",
+        "notes": "In Windling Meadow, Rose can reach out and turn down her own soundtrack. The map traces her route from the bridge to the quarry. At five feet eight inches tall, Rose sets the scale for the eight-foot door and one-foot shards.",
+        "images": [
+          {
+            "file": "map.jpg",
+            "caption": "World 1 map"
+          },
+          {
+            "file": "scale.jpg",
+            "caption": "World 1 scale sheet"
+          }
+        ]
+      },
+      {
+        "title": "Motion tracking",
+        "notes": "A moving mask separates Rose from the landscape. The rocks and grass take on a low-poly texture while her skin and clothes stay photographic.",
+        "images": [],
+        "clip": "track.mp4"
+      },
+      {
+        "title": "Before & after",
+        "notes": "Drag the divider to compare the hillside texture and Rose’s skin tone before and after the color grade.",
+        "images": [],
+        "comparison": [
+          "raw.jpg",
+          "grade.jpg"
+        ]
+      }
+    ]
+  }
+}
