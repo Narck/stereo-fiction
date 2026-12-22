@@ -35,7 +35,7 @@ const thumbs = films.map((film, i) => {
   const button = document.createElement('button')
   button.ariaLabel = film.title
   const image = new Image()
-  image.src = '/' + (film.thumbnail ?? film.image)
+  image.src = film.thumbnail ?? film.image
   image.alt = ''
   button.append(image)
   button.onclick = () => go(i)
@@ -73,7 +73,7 @@ function still(parent, file, srcset) {
       once: true,
     })
   }
-  img.dataset.src = '/' + file
+  img.dataset.src = file
   parent.append(img)
   return img
 }
@@ -86,7 +86,7 @@ const chapters = films.map((film, i) => {
   cover.style.background = films[i - 1]?.sequence?.paper ?? '#080708'
   const photo = still(find('.layer'), film.image, film.srcset)
   // Keep the filmstrip still visible during a long jump on a slow connection.
-  if (film.thumbnail) photo.src = '/' + film.thumbnail
+  if (film.thumbnail) photo.src = film.thumbnail
   // Paint the replacement in the same frame as the cover, especially when
   // jumping past a horizontal strip after rotating the phone.
   if (!film.srcset) photo.decoding = 'sync'
@@ -424,8 +424,8 @@ setupScrollbar(
       title: films[i].title,
       image: thumbs[i].firstChild.src,
     })),
-    { section: bio, title: 'About Me', image: '/logo.svg' },
-    { section: contact, title: 'Contact', image: '/ink.svg' },
+    { section: bio, title: 'About Me', image: 'logo.svg' },
+    { section: contact, title: 'Contact', image: 'ink.svg' },
   ],
   go,
 )
@@ -446,7 +446,7 @@ function play(film) {
   $('.details p').textContent = film.description
   const poster =
     film.file === 'rose64-final.mp4' ? 'process/portrait.jpg' : film.image
-  prepareVideo('/' + film.file, '/' + (poster ?? 'showreel.jpg'), film.title)
+  prepareVideo(film.file, poster ?? 'showreel.jpg', film.title)
   screening.open()
 }
 $('.reel').onclick = () =>

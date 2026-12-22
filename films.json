@@ -6,7 +6,7 @@
     "description": "A fictional Seattle grunge band with an original song, a distinct visual identity and a live performance that feels pulled from the early 2000s.",
     "image": "cover.webp",
     "focus": "73%",
-    "srcset": "/cover-hd.avif 1920w, /cover-qhd.avif 2560w, /cover-4k.avif 3840w",
+    "srcset": "cover-hd.avif 1920w, cover-qhd.avif 2560w, cover-4k.avif 3840w",
     "thumbnail": "preview-0.webp",
     "file": "0.mp4",
     "sequence": {

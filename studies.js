@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { dialogMotion } from './dialog-motion.js'
 
-export const media = (file) => '/process/' + file
+export const media = (file) => 'process/' + file
 export const number = (n) => String(n + 1).padStart(2, '0')
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 export function add(parent, tag, style, text) {

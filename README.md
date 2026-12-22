@@ -1,8 +1,14 @@
 # Stereo Fiction
 
 Run `npm ci` once with Node 24, then `npm run dev`. Use `npm run build` and
-`npm run preview` to check the production cut. Deploy the contents of `dist/`
-at the site root on a static host that serves MP4 byte ranges for seeking.
+`npm run preview` to check the production cut. The build uses relative URLs
+so the same files work at the domain root or under a project path.
+
+## Publishing
+
+Push to `main` to build and publish `dist/` on GitHub Pages. Check the
+Publish portfolio run in Actions before opening the [live site](https://narck.github.io/stereo-fiction/).
+Keep media paths relative to `public/` without a leading slash.
 
 ## Changing the programme
 
