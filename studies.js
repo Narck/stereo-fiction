@@ -87,5 +87,7 @@ export function compare(parent, pair) {
     slider.value = percent
     box.style.setProperty('--split', percent + '%')
   }
-  slider.onpointerenter = slider.onpointermove = followMouse
+  // Scrolling a chapter under a stationary cursor also fires pointerenter.
+  // Keep the split where the visitor left it until the mouse actually moves.
+  slider.onpointermove = followMouse
 }

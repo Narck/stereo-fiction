@@ -49,6 +49,7 @@ function bindMotion(section, design) {
   return tl
 }
 let motions = []
+let studyResize
 const story = dialogMotion(
   project,
   { clipPath: 'inset(0 0 100%)' },
@@ -61,6 +62,7 @@ project.onclose = () => {
   motions.forEach((t) => t?.kill())
   motions = []
   project.onscroll = null
+  studyResize?.disconnect()
   material.replaceChildren()
   tabs.replaceChildren()
 }
@@ -114,22 +116,25 @@ export function openProject(film, play, chapter) {
   project.scrollTop = 0
   motions = order.map((key) => bindMotion(sections.get(key), design))
   let current = -1
-  function update() {
-    const anchor = project.scrollTop + project.clientHeight * 0.42
-    let visible = 0
-    order.forEach((key, i) => {
+  let bounds, height
+  // Images and web fonts can settle after the dialog opens. Remeasure
+  // when that happens, before the next scroll through the studies.
+  function measure() {
+    height = project.clientHeight
+    bounds = order.map((key) => {
       const section = sections.get(key)
-      if (section.offsetTop <= anchor) visible = i
+      return { top: section.offsetTop, span: section.offsetHeight + height }
+    })
+    update()
+  }
+  function update() {
+    const y = project.scrollTop
+    const anchor = y + height * 0.42
+    let visible = 0
+    bounds.forEach(({ top, span }, i) => {
+      if (top <= anchor) visible = i
       if (motions[i]) {
-        const distance =
-          project.scrollTop + project.clientHeight - section.offsetTop
-        motions[i].progress(
-          gsap.utils.clamp(
-            0,
-            1,
-            distance / (section.offsetHeight + project.clientHeight),
-          ),
-        )
+        motions[i].progress(gsap.utils.clamp(0, 1, (y + height - top) / span))
       }
     })
     if (visible === current) return
@@ -145,6 +150,9 @@ export function openProject(film, play, chapter) {
         (tabs.clientWidth - button.offsetWidth) / 2
   }
   project.onscroll = update
+  studyResize = new ResizeObserver(measure)
+  studyResize.observe(project)
+  sections.forEach((section) => studyResize.observe(section))
   jump(chapter, true)
-  update()
+  measure()
 }

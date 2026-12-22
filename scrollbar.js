@@ -24,31 +24,35 @@ export function setupScrollbar(rail, chapters, go) {
   function sync() {
     const fraction = extent ? Math.max(0, Math.min(1, scrollY / extent)) : 0
     thumb.style.transform = 'translateY(' + travel * fraction + 'px)'
-    thumb.ariaValueNow = String(Math.round(fraction * 100))
+    const percent = String(Math.round(fraction * 100))
+    if (thumb.ariaValueNow !== percent) thumb.ariaValueNow = percent
   }
 
   function measure() {
     const height = document.documentElement.scrollHeight
+    const trackHeight = track.clientHeight
+    const starts = chapters.map(
+      ({ section }) => section.getBoundingClientRect().top + scrollY,
+    )
     extent = Math.max(0, height - innerHeight)
     const length = Math.min(
-      track.clientHeight,
-      Math.max(44, (track.clientHeight * innerHeight) / height),
+      trackHeight,
+      Math.max(44, (trackHeight * innerHeight) / height),
     )
-    travel = track.clientHeight - length
+    travel = trackHeight - length
     thumb.style.height = length + 'px'
     // Mark the center of the handle at each film's actual scroll offset.
     // The horizontal studies occupy more page height than a normal spread.
-    chapters.forEach(({ section }, i) => {
-      const start = section.getBoundingClientRect().top + scrollY
+    starts.forEach((start, i) => {
       const ratio = extent ? Math.min(1, start / extent) : 0
       const y = length / 2 + travel * ratio
       stops[i].style.top = y + 'px'
       stops[i].style.setProperty(
         '--shift',
-        Math.max(85 - y, Math.min(0, track.clientHeight - y - 85)) + 'px',
+        Math.max(85 - y, Math.min(0, trackHeight - y - 85)) + 'px',
       )
       stops[i].style.height =
-        Math.min(30, Math.max(10, track.clientHeight * 0.045)) + 'px'
+        Math.min(30, Math.max(10, trackHeight * 0.045)) + 'px'
     })
     sync()
   }

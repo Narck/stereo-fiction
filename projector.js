@@ -4,7 +4,9 @@ export function projector(canvas, images) {
   const ctx = canvas.getContext('2d', { alpha: false })
   const stock = document.createElement('canvas')
   const frame = 480
-  stock.width = images.length * frame
+  const loop = images.length * frame
+  // Leave room to sample across the join without clipping the last slice.
+  stock.width = loop + frame
   stock.height = 342
   const ink = stock.getContext('2d')
   ink.fillStyle = '#211f20'
@@ -22,6 +24,7 @@ export function projector(canvas, images) {
       .decode()
       .then(() => {
         ink.drawImage(img, i * frame + 6, 39, frame - 12, 264)
+        if (i === 0) ink.drawImage(img, loop + 6, 39, frame - 12, 264)
         render()
       })
       .catch(() => {}),
@@ -37,11 +40,9 @@ export function projector(canvas, images) {
     const phase = clock * 0.18 + (side === 1 ? 2.4 : 0)
     // Project the curved edges separately. Changes in apparent height and
     // transport speed give the near turns more weight than the distant ones.
-    const stride = Math.max(2, Math.round(w / 760))
+    const stride = Math.max(2, Math.ceil(w / 360))
     let source =
-      stock.width * 2 +
-      ((clock * side * 36) % stock.width) +
-      (side === 1 ? 850 : 0)
+      loop * 2 + ((clock * side * 36) % loop) + (side === 1 ? 850 : 0)
     for (let x = 0; x < w; x += stride) {
       const u = x / w
       const angle = u * 4.3 + phase
@@ -54,7 +55,7 @@ export function projector(canvas, images) {
       ctx.setTransform(1, slope, 0, 1, x, center - height * 0.5)
       ctx.drawImage(
         stock,
-        source % stock.width,
+        source % loop,
         0,
         sample + 0.5,
         stock.height,
@@ -63,14 +64,20 @@ export function projector(canvas, images) {
         stride + 0.8,
         height,
       )
-      ctx.fillStyle = 'rgba(6,5,7,' + (0.82 - 0.59 * depth) + ')'
+      ctx.fillStyle = '#060507'
+      ctx.globalAlpha = 0.82 - 0.59 * depth
       ctx.fillRect(0, 0, stride + 0.5, height)
       const light = Math.pow(Math.max(0, Math.cos(angle * 2.7)), 12)
-      ctx.fillStyle = 'rgba(255,235,209,' + 0.24 * light + ')'
-      ctx.fillRect(0, 0, stride + 0.3, height)
-      ctx.fillStyle = 'rgba(255,244,225,' + (0.18 + light * 0.6) + ')'
+      if (light > 0.008) {
+        ctx.fillStyle = '#ffebd1'
+        ctx.globalAlpha = 0.24 * light
+        ctx.fillRect(0, 0, stride + 0.3, height)
+      }
+      ctx.fillStyle = '#fff4e1'
+      ctx.globalAlpha = 0.18 + light * 0.6
       ctx.fillRect(0, 0, stride + 1, 1.4)
       ctx.fillRect(0, height - 1, stride + 1, 1)
+      ctx.globalAlpha = 1
       source += sample
     }
     ctx.resetTransform()
@@ -84,8 +91,11 @@ export function projector(canvas, images) {
   }
   function resize() {
     const ratio = Math.min(devicePixelRatio, 1.6, 2000 / innerWidth)
-    w = canvas.width = Math.round(innerWidth * ratio)
-    h = canvas.height = Math.round(innerHeight * ratio)
+    const width = Math.round(innerWidth * ratio)
+    const height = Math.round(innerHeight * ratio)
+    if (w === width && h === height) return
+    w = canvas.width = width
+    h = canvas.height = height
     render()
   }
 

@@ -500,9 +500,13 @@ header:before {
 .printed header:before {
   background: color-mix(in srgb, var(--stock) 90%, transparent);
 }
-@media (max-width: 800px) and (orientation: portrait) {
+@media (max-width: 800px) and (min-height: 561px),
+  (max-width: 800px) and (orientation: portrait) {
   header:before {
     bottom: -80px;
+  }
+  #studio {
+    padding-top: max(145px, 17svh);
   }
 }
 

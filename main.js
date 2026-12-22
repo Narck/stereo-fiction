@@ -179,12 +179,13 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') go(Math.max(-1, index - 1))
 })
 
-// Native scroll distance is the only playhead. Timelines share the same
-// viewport, so an outgoing caption and the next photograph move together.
+// Soften the steps of a mouse wheel without intercepting scroll events.
+// Touch devices already interpolate their movement during a swipe.
+const scrub = matchMedia('(pointer: fine)').matches ? 0.12 : true
 const track = (trigger, start = 'top bottom', end = 'bottom top') =>
   gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger, start, end, scrub: true },
+    scrollTrigger: { trigger, start, end, scrub },
   })
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const reel = { position: 0 }
@@ -197,7 +198,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     .to('canvas', { yPercent: 36, scale: 1.55, duration: 1 }, 0)
     .to('.manifesto', { yPercent: 62, duration: 1 }, 0)
     .to('.script', { xPercent: -48, rotate: -13, duration: 0.85 }, 0)
-    .to('.display', { xPercent: 36, letterSpacing: '.06em', duration: 0.9 }, 0)
+    .to('.display', { xPercent: 36, scaleX: 1.14, duration: 0.9 }, 0)
     .to('.manifesto', { opacity: 0, duration: 0.46 }, 0.32)
     .to('#enter', { opacity: 0, duration: 0.19 }, 0)
 
@@ -345,32 +346,51 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   return () => draw(0)
 })
 
-// Header contrast follows the material under the menu, independently of
-// which film is nearest the middle of the viewport.
-function locate() {
-  const center = innerHeight / 2
-  const menu = $('header').getBoundingClientRect().bottom
-  let current = -1,
-    printed = false
-  chapters.forEach(({ article, paper }, i) => {
-    if (article.getBoundingClientRect().top <= center) current = i
-    if (paper) {
-      const rect = paper.getBoundingClientRect()
-      if (rect.top <= menu && rect.bottom > menu) {
-        printed = true
-        $('main').style.setProperty('--stock', paper.style.backgroundColor)
-      }
+// Measure the runway, not the sticky strip inside it. Its edges stay in
+// document coordinates while the photographs travel across the viewport.
+const portfolio = $('main')
+let ranges, studioStart, contactStart, menuHeight
+function measureGallery() {
+  const y = scrollY
+  const top = (element) => element.getBoundingClientRect().top + y
+  menuHeight = Math.max(
+    $('header').getBoundingClientRect().bottom,
+    $('nav').getBoundingClientRect().bottom,
+  )
+  ranges = chapters.map(({ article, paper }) => {
+    const runway = paper?.parentElement.getBoundingClientRect()
+    return {
+      start: top(article),
+      from: runway?.top + y,
+      to: runway?.bottom + y,
+      stock: paper?.style.backgroundColor,
     }
   })
-  if (bio.getBoundingClientRect().top <= center) current = studio
-  const top = contact.getBoundingClientRect().top
-  $('main').classList.toggle('ending', top <= menu)
-  if (top <= center) current = studio + 1
-  if (top <= menu) {
-    printed = true
-    $('main').style.setProperty('--stock', '#ffc20b')
+  studioStart = top(bio)
+  contactStart = top(contact)
+  locate()
+}
+
+// Keep layout reads out of the scroll loop, even when crossing several
+// chapters in one jump from the navigation.
+function locate() {
+  if (!ranges) return
+  const center = scrollY + innerHeight / 2
+  const menu = scrollY + menuHeight
+  let current = -1
+  let stock = ''
+  ranges.forEach((range, i) => {
+    if (range.start <= center) current = i
+    if (range.from <= menu && range.to > menu) stock = range.stock
+  })
+  if (studioStart <= center) current = studio
+  if (contactStart <= center) current = studio + 1
+  if (contactStart <= menu) stock = '#ffc20b'
+  if (stock !== portfolio.style.getPropertyValue('--stock')) {
+    portfolio.style.setProperty('--stock', stock)
+    portfolio.classList.toggle('printed', Boolean(stock))
+    portfolio.classList.toggle('ending', contactStart <= menu)
   }
-  $('main').classList.toggle('printed', printed)
   if (current === index) return
   index = current
   $('main').classList.toggle('landing', index < 0)
@@ -383,7 +403,7 @@ ScrollTrigger.create({
   start: 0,
   end: 'max',
   onUpdate: locate,
-  onRefresh: locate,
+  onRefresh: measureGallery,
 })
 setupScrollbar(
   $('#reading'),
@@ -452,6 +472,7 @@ function intro() {
         $('#intro').hidden = true
         document.documentElement.classList.remove('opening')
         $('main').inert = false
+        measureGallery()
       },
     })
     .set(frames, { opacity: 0 })
