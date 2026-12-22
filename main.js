@@ -424,7 +424,7 @@ setupScrollbar(
       title: films[i].title,
       image: thumbs[i].firstChild.src,
     })),
-    { section: bio, title: 'About Me', image: 'logo.svg' },
+    { section: bio, title: 'About Me', image: $('#home img').src },
     { section: contact, title: 'Contact', image: 'ink.svg' },
   ],
   go,

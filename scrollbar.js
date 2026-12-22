@@ -10,7 +10,8 @@ export function setupScrollbar(rail, chapters, go) {
     const poster = new Image()
     poster.alt = ''
     poster.src = image
-    if (image.endsWith('.svg')) poster.className = 'wordmark'
+    if (image.endsWith('.svg') || image.startsWith('data:image/svg+xml'))
+      poster.className = 'wordmark'
     preview.append(poster, title + ' ↗')
     stop.append(preview)
     stop.onclick = () => go(i)
