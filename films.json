@@ -7,7 +7,14 @@
     "image": "cover.webp",
     "srcset": "/cover-hd.avif 1920w, /cover-qhd.avif 2560w, /cover-4k.avif 3840w",
     "thumbnail": "preview-0.webp",
-    "file": "0.mp4"
+    "file": "0.mp4",
+    "sequence": {
+      "line": "Finding",
+      "accent": "Roxy",
+      "paper": "#f4e9d8",
+      "frames": ["study1", "band", "inkfinal"],
+      "chapters": [1, 1, 3]
+    }
   },
   {
     "title": "Tick Tock",
@@ -16,7 +23,14 @@
     "description": "A minimalist music video built around a single performance. Ivory satin, illuminated glass and a seemingly infinite black environment keep the focus on the artist and the music.",
     "image": "laura.jpg",
     "file": "3.mp4",
-    "thumbnail": "preview-3.webp"
+    "thumbnail": "preview-3.webp",
+    "sequence": {
+      "line": "A chain",
+      "accent": "of light",
+      "paper": "#e4e6ed",
+      "frames": ["ivory", "light", "chain"],
+      "chapters": [0, 2, 1]
+    }
   },
   {
     "title": "Pomzilla",
@@ -25,7 +39,14 @@
     "description": "A crossover between two unlikely opponents, reimagined through the rubber suits, miniature landscapes and practical effects aesthetic of classic Japanese monster cinema.",
     "image": "1.jpg",
     "file": "1.mp4",
-    "thumbnail": "preview-1.webp"
+    "thumbnail": "preview-1.webp",
+    "sequence": {
+      "line": "A giant",
+      "accent": "in miniature",
+      "paper": "#e4e6d9",
+      "frames": ["p0", "landing", "throw"],
+      "chapters": [0, 2, 2]
+    }
   },
   {
     "title": "ROSE64",
@@ -34,7 +55,14 @@
     "description": "Rose brings a live-action look to a world built around the visual limitations of 1990s video games. Practical textures, low-poly environments and an original soundtrack bring the nostalgia of the Nintendo 64 era into a cinematic setting.",
     "image": "rose.webp",
     "file": "rose64-final.mp4",
-    "thumbnail": "preview-rose64-final.webp"
+    "thumbnail": "preview-rose64-final.webp",
+    "sequence": {
+      "line": "Inside",
+      "accent": "Windling Meadow",
+      "paper": "#f2e5b7",
+      "frames": ["map", "grade", "scale"],
+      "chapters": [0, 2, 0]
+    }
   },
   {
     "title": "Butt Mog",
@@ -43,7 +71,14 @@
     "description": "An underground competition with an absurd premise, treated with the complete seriousness of a championship fight. Inspired by the cinematography and atmosphere of Fight Club.",
     "image": "2.jpg",
     "file": "2.mp4",
-    "thumbnail": "preview-2.webp"
+    "thumbnail": "preview-2.webp",
+    "sequence": {
+      "line": "Into",
+      "accent": "the arena",
+      "paper": "#ffd7b5",
+      "frames": ["aspen", "mogfinal", "vesper"],
+      "chapters": [0, 2, 0]
+    }
   },
   {
     "title": "Wishmas",
@@ -52,6 +87,13 @@
     "description": "An animated holiday campaign following Wishy and Pip through a series of Christmas adventures. Fifty short films exploring four distinct animation styles, produced over 19 days.",
     "image": "4.jpg",
     "file": "4.mp4",
-    "thumbnail": "preview-4.webp"
+    "thumbnail": "preview-4.webp",
+    "sequence": {
+      "line": "One wish,",
+      "accent": "four worlds",
+      "paper": "#ebe2f6",
+      "frames": ["w1", "w3", "w4"],
+      "chapters": [1, 1, 1]
+    }
   }
 ]

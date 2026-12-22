@@ -101,7 +101,7 @@ function showChapter(chapter, index) {
     )
 }
 
-export function openProject(film, play) {
+export function openProject(film, play, chapter = 0) {
   const entry = production[film.file]
   find('#project-title').textContent = film.title
   find('.byline span').textContent = film.type
@@ -122,7 +122,7 @@ export function openProject(film, play) {
   })
   project.showModal()
   project.scrollTop = 0
-  tabs.firstChild?.click()
+  tabs.children[chapter]?.click()
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
     gsap.fromTo(
       project,

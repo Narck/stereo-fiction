@@ -1,0 +1,317 @@
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/bodoni-moda/latin-400.css';
+@media (min-width: 801px), (orientation: landscape) {
+  .long-caption #sequence-title em {
+    font-size: min(5.1vw, 9dvh);
+  }
+}
+h1 span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.03em 0.05em;
+  margin: -0.03em -0.05em;
+}
+h1 b {
+  display: inline-block;
+  font-weight: 400;
+}
+#overture,
+#sequence {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+#overture {
+  background: #080708;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+main header {
+  z-index: 4;
+}
+#overture canvas,
+#overture:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#overture:after {
+  content: '';
+  background:
+    linear-gradient(#050406c9, transparent 25%, transparent 73%, #060506df),
+    radial-gradient(ellipse, #080708b8 12%, transparent 68%);
+  pointer-events: none;
+}
+.manifesto {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.kicker,
+.disciplines,
+#enter,
+.back-cut,
+.read-cut {
+  font-size: clamp(10px, 0.8vw, 15px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.script,
+#sequence-title em {
+  font:
+    400 min(8.6vw, 13.2dvh)/0.94 'Pinyon Script',
+    cursive;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.script {
+  margin-top: 4.5vh;
+  color: var(--gold);
+  position: relative;
+  rotate: -6deg;
+  z-index: 1;
+}
+.display,
+#sequence-title span {
+  font:
+    400 min(13.7vw, 21dvh)/1 'Bodoni Moda',
+    serif;
+  text-transform: uppercase;
+  letter-spacing: -0.07em;
+}
+.display {
+  margin-top: -0.15em;
+  padding-right: 0.07em;
+}
+.disciplines {
+  margin-top: 4vh;
+}
+.disciplines span {
+  color: var(--gold);
+  margin: 0 12px;
+}
+#enter {
+  position: absolute;
+  bottom: 4%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  z-index: 1;
+}
+#enter span {
+  font: 22px Arial;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff6e388;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+}
+#enter:hover span {
+  color: black;
+  background: var(--gold);
+  border-color: transparent;
+}
+.landing nav [aria-current='true']:before {
+  display: none;
+}
+.printed header,
+.printed footer {
+  color: #171310;
+  --gold: #ab390a;
+}
+.printed #home img {
+  content: url('/ink.svg');
+}
+.printed .controls button,
+.printed .reel {
+  border-color: #17131080;
+}
+.printed .line {
+  background: #1713104d;
+}
+#sequence {
+  color: #171310;
+  text-align: center;
+  perspective: 1000px;
+}
+#sequence button:hover {
+  color: #913015;
+}
+#sequence-title {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+#sequence-title span,
+#sequence-title em {
+  display: block;
+}
+#sequence-title span {
+  font-size: min(7vw, 11dvh);
+}
+#sequence-title em {
+  font-size: min(7vw, 11dvh);
+  rotate: -5deg;
+  color: #952c16;
+  margin-top: -0.24em;
+}
+.back-cut,
+.read-cut {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  z-index: 2;
+  padding: 8px 0;
+}
+.back-cut {
+  top: 13.6%;
+}
+.read-cut {
+  bottom: 16%;
+  border-bottom: 1px solid;
+}
+.triptych {
+  position: absolute;
+  inset: 44% -4% 24%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.triptych button {
+  width: 31%;
+  height: 112%;
+  overflow: hidden;
+  position: relative;
+}
+.triptych button:nth-child(2) {
+  width: 35%;
+  height: 100%;
+}
+.triptych button:first-child {
+  top: -24%;
+}
+.triptych button:last-child {
+  top: -45%;
+}
+.triptych img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: scale 0.7s;
+}
+.triptych button:hover img {
+  scale: 1.09;
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .script {
+    font-size: 15vw;
+  }
+  .display {
+    font-size: 20vw;
+  }
+  .kicker,
+  .disciplines,
+  #enter,
+  .back-cut,
+  .read-cut {
+    font-size: clamp(8px, 2.4vw, 12px);
+    letter-spacing: 0.13em;
+  }
+  .disciplines span {
+    margin: 0 4px;
+  }
+  .back-cut {
+    top: 18%;
+  }
+  #sequence-title {
+    top: 24%;
+  }
+  #sequence-title span {
+    font-size: 11.5vw;
+  }
+  #sequence-title em {
+    font-size: min(12vw, 7.5vh);
+  }
+  .triptych {
+    inset: 43% -16% 34%;
+  }
+  .triptych button:nth-child(2) {
+    width: 52%;
+  }
+  .triptych button {
+    width: 22%;
+    height: 80%;
+  }
+  .triptych button:first-child {
+    top: 10%;
+  }
+  .triptych button:last-child {
+    top: -10%;
+  }
+  .read-cut {
+    bottom: 27%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .kicker,
+  .disciplines,
+  .back-cut,
+  .read-cut,
+  #enter {
+    font-size: 8px;
+  }
+  #enter {
+    display: flex;
+    align-items: center;
+    bottom: 3%;
+  }
+  #enter span {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .back-cut {
+    top: 11%;
+  }
+  .read-cut {
+    bottom: 17%;
+  }
+}
+#projector-toggle {
+  position: absolute;
+  z-index: 1;
+  bottom: 4%;
+  left: var(--edge);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff6e377;
+}
+#sequence-title span,
+.display {
+  letter-spacing: -0.037em;
+}
+#sequence-title em {
+  margin-top: -0.14em;
+}
+.triptych button:first-child img {
+  object-position: 50% 25%;
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .display {
+    font-size: 19.2vw;
+  }
+  .triptych {
+    inset: 41% -12% 35%;
+  }
+}

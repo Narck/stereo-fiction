@@ -18,6 +18,19 @@ crops. For a larger catalogue, paginate the strip before the targets get too sma
 The original wordmark lives in `logo.svg`. Keep the group IDs `stereo`, `eye`
 and `fiction` when revising the artwork. The intro animates them independently.
 
+## Film strips and production chapters
+
+The opening canvas reads the six thumbnails already used by the gallery.
+The first scroll enters the programme. A second scroll opens the current
+film’s three-frame spread. Left and right arrows skip directly between films.
+
+The optional `sequence` object in `films.json` supplies two lines of type,
+a paper color and three still names without the WebP extension. Place those
+previews in `public/`. The matching `chapters` array uses zero-based chapter
+numbers. Full-size images and audio live in `public/process/`. Add the
+credits and chapter list to `production.json` under the exact movie filename.
+For a new opening cover, update the matching preload in `index.html`.
+
 ## Before publishing
 
 - Check Skip intro, Escape and Replay intro from Studio.

@@ -1,6 +1,7 @@
 import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
+import './sequence.css'
 import { gsap } from 'gsap'
 import { Observer } from 'gsap/Observer'
 import logo from './logo.svg?raw'
@@ -71,10 +72,254 @@ function label(i) {
   if (!film) return
   $('#genre').textContent = film.type.split(' · ')[0]
   $('#time').textContent = film.time
-  $('h1').textContent = film.title
+  const heading = $('h1')
+  heading.ariaLabel = film.title
+  heading.replaceChildren()
+  for (const word of film.title.split(' ')) {
+    const line = document.createElement('span')
+    line.ariaHidden = 'true'
+    for (const letter of word) {
+      const glyph = document.createElement('b')
+      glyph.textContent = letter
+      line.append(glyph)
+    }
+    heading.append(line)
+  }
   $('#current').textContent = number(i + 1)
   $('.line').style.setProperty('--position', (i + 1) / studio)
 }
+
+import { projector } from './projector.js'
+const landing = $('#overture')
+const paper = $('#sequence')
+const runProjector = projector(
+  $('canvas'),
+  thumbs.map((t) => t.firstChild),
+  reduce,
+)
+let atStart = true
+let onPaper = false
+let paperMotion
+let landingMotion
+const full = 'inset(0% 0% 0% 0%)'
+const shut = 'inset(0% 0% 100% 0%)'
+const motionToggle = $('#projector-toggle')
+let paused = false
+motionToggle.hidden = reduce.matches
+motionToggle.onclick = () => {
+  paused = !paused
+  runProjector(!paused)
+  motionToggle.ariaLabel = paused ? 'Play film strips' : 'Pause film strips'
+  motionToggle.textContent = paused ? '▶' : 'Ⅱ'
+}
+runProjector(true)
+
+function setType() {
+  gsap.fromTo(
+    'h1 b',
+    { yPercent: 115, rotate: 12 },
+    {
+      yPercent: 0,
+      rotate: 0,
+      duration: 0.64,
+      stagger: 0.027,
+      ease: 'power4.out',
+      overwrite: true,
+    },
+  )
+}
+
+function setLanding(show) {
+  if (show === atStart) return
+  transition?.progress(1)
+  landingMotion?.progress(1)
+  if (onPaper) closeSequence()
+  paperMotion?.progress(1)
+  atStart = show
+  landing.hidden = false
+  landing.inert = !show
+  runProjector(!paused)
+  $('main').classList.toggle('landing', show)
+  $('#feature').inert = $('#studio').inert = $('footer').inert = show
+  landingMotion = gsap
+    .timeline({
+      onComplete() {
+        landing.hidden = !show
+        runProjector(show && !paused)
+      },
+    })
+    .fromTo(
+      landing,
+      { clipPath: show ? shut : full },
+      { clipPath: show ? full : shut, duration: 1.13, ease: 'expo.inOut' },
+      0,
+    )
+    .fromTo(
+      '.manifesto > *',
+      { yPercent: show ? -100 : 0, opacity: show ? 0 : 1 },
+      {
+        yPercent: show ? 0 : -100,
+        opacity: show ? 1 : 0,
+        stagger: 0.06,
+        duration: 0.65,
+        ease: 'power3.inOut',
+      },
+      show ? 0.36 : 0,
+    )
+    .fromTo(
+      'canvas',
+      { scale: show ? 1.5 : 1 },
+      { scale: show ? 1 : 1.5, duration: 1.16, ease: 'expo.inOut' },
+      0,
+    )
+    .fromTo(
+      'footer',
+      { opacity: show ? 1 : 0, y: show ? 0 : 35 },
+      { opacity: show ? 0 : 1, y: show ? 35 : 0, duration: 0.45 },
+      show ? 0 : 0.65,
+    )
+  if (!show) {
+    landingMotion.fromTo(
+      active,
+      { scale: 1.25 },
+      { scale: 1, duration: 1.4, ease: 'power3.out' },
+      0.16,
+    )
+    if (!reduce.matches && index !== studio)
+      landingMotion.call(setType, [], 0.51)
+  }
+  if (reduce.matches) landingMotion.progress(1)
+}
+
+function openSequence() {
+  const film = films[index],
+    cut = film?.sequence
+  if (!cut) return step(1)
+  paperMotion?.progress(1)
+  onPaper = true
+  paper.hidden = false
+  paper.inert = false
+  $('#feature').inert = true
+  paper.style.background = cut.paper
+  $('.back-cut span').textContent = film.title
+  $('#sequence-title span').textContent = cut.line
+  $('#sequence-title em').textContent = cut.accent
+  paper.classList.toggle('long-caption', cut.accent.length > 12)
+  const grid = $('.triptych')
+  grid.replaceChildren()
+  cut.frames.forEach((name, i) => {
+    const button = document.createElement('button')
+    button.ariaLabel = 'Open ' + film.title + ' production study ' + (i + 1)
+    const img = new Image()
+    img.alt = ''
+    img.src = '/' + name + '.webp'
+    button.append(img)
+    button.onclick = () => behindScenes(film, cut.chapters[i])
+    grid.append(button)
+  })
+  paperMotion = gsap
+    .timeline()
+    .fromTo(
+      paper,
+      { clipPath: 'inset(100% 0% 0% 0%)' },
+      { clipPath: full, duration: 1, ease: 'expo.inOut' },
+      0,
+    )
+    .to(
+      '#feature',
+      { yPercent: -45, opacity: 0, duration: 0.58, ease: 'power3.in' },
+      0,
+    )
+    .to(active, { scale: 1.22, duration: 1, ease: 'power3.inOut' }, 0)
+    .call(() => $('main').classList.add('printed'), [], 0.52)
+    .fromTo(
+      '#sequence-title > *',
+      { yPercent: 115, rotate: 5, opacity: 0 },
+      {
+        yPercent: 0,
+        rotate: 0,
+        opacity: 1,
+        stagger: 0.13,
+        duration: 0.8,
+        ease: 'expo.out',
+      },
+      0.55,
+    )
+    .fromTo(
+      grid.children,
+      { yPercent: (i) => (i === 1 ? 100 : 180), rotate: (i) => (i - 1) * 14 },
+      {
+        yPercent: 0,
+        rotate: 0,
+        duration: 1,
+        stagger: { each: 0.12, from: 'center' },
+        ease: 'power4.out',
+      },
+      0.4,
+    )
+    .fromTo(
+      '.triptych img',
+      { scale: 1.45 },
+      { scale: 1, duration: 1.4, ease: 'power3.out' },
+      0.48,
+    )
+  if (reduce.matches) paperMotion.progress(1)
+}
+
+function leaveSequence(direction) {
+  paperMotion?.progress(1)
+  onPaper = false
+  paper.inert = true
+  $('#feature').inert = false
+  $('main').classList.remove('printed')
+  gsap.set('#feature', { yPercent: 0, opacity: 1 })
+  gsap.set(active, { scale: 1 })
+  paperMotion = gsap
+    .timeline({ onComplete: () => (paper.hidden = true) })
+    .to(
+      '#sequence-title > *',
+      { yPercent: -90 * direction, opacity: 0, duration: 0.38, stagger: 0.07 },
+      0,
+    )
+    .to(
+      '.triptych button',
+      {
+        yPercent: -35 * direction,
+        duration: 0.75,
+        stagger: 0.07,
+        ease: 'power2.inOut',
+      },
+      0,
+    )
+    .to(
+      paper,
+      {
+        clipPath: direction > 0 ? shut : 'inset(100% 0% 0% 0%)',
+        duration: 0.95,
+        ease: 'expo.inOut',
+      },
+      0,
+    )
+  if (reduce.matches) paperMotion.progress(1)
+}
+function closeSequence() {
+  leaveSequence(-1)
+  if (!reduce.matches) setType()
+}
+function travel(direction) {
+  if (atStart) return go(0)
+  landingMotion?.progress(1)
+  transition?.progress(1)
+  if (onPaper) return direction > 0 ? step(1) : closeSequence()
+  if (direction > 0 && index < studio) return openSequence()
+  if (direction < 0 && index === 0) return setLanding(true)
+  step(direction)
+}
+$('.back-cut').onclick = closeSequence
+$('.read-cut').onclick = () => behindScenes(films[index])
+$('#enter').onclick = () => go(0)
+$('footer').inert = true
+$('#studio').inert = true
 
 let active = screen(0)
 label(0)
@@ -83,9 +328,12 @@ const caption = () => (index === studio ? $('#studio') : $('#feature'))
 // Finish a pending cut before accepting a direct jump from the filmstrip.
 // This keeps exactly one outgoing frame, even when several thumbnails are tapped.
 function go(i, direction = Math.sign(i - index)) {
-  if (i === index || document.querySelector('dialog[open]') || $('main').inert)
-    return
+  if ($('main').inert || document.querySelector('dialog[open]')) return
+  if (atStart) setLanding(false)
+  if (onPaper && i === index) return closeSequence()
+  if (i === index) return
   transition?.progress(1)
+  if (onPaper) leaveSequence(direction)
   const old = active
   const outgoing = caption()
   active = screen(i)
@@ -120,7 +368,14 @@ function go(i, direction = Math.sign(i - index)) {
       { yPercent: -18 * direction, duration: 0.9, ease: 'expo.inOut' },
       0,
     )
-    .call(() => label(i), [], 0.34)
+    .call(
+      () => {
+        label(i)
+        if (i !== studio && !reduce.matches) setType()
+      },
+      [],
+      0.34,
+    )
     .fromTo(
       incoming,
       { opacity: 0, y: 45 * direction },
@@ -138,12 +393,15 @@ function go(i, direction = Math.sign(i - index)) {
 }
 
 function step(direction) {
+  if (atStart) return go(0)
   go(gsap.utils.wrap(0, studio + 1, index + direction), direction)
 }
-$('#home').onclick = $('#work').onclick = () => go(0)
+$('#home').onclick = () => setLanding(true)
+$('#work').onclick = () => go(0)
 $('#about').onclick = () => go(studio)
 $('#prev').onclick = () => step(-1)
-$('#explore').onclick = $('#next').onclick = () => step(1)
+$('#next').onclick = () => step(1)
+$('#explore').onclick = () => travel(1)
 
 // Trackpads emit a long tail of wheel events. Rearm only after the gesture
 // settles, so one flick never skips the next film.
@@ -156,7 +414,7 @@ function flick(direction) {
   )
     return
   armed = false
-  step(direction)
+  travel(direction)
 }
 Observer.create({
   target: $('main'),
@@ -186,17 +444,20 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') opening.progress(1)
     return
   }
-  if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) step(1)
-  if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) step(-1)
-  if (e.key === 'Home') go(0)
+  if (['ArrowDown', 'PageDown'].includes(e.key)) travel(1)
+  if (['ArrowUp', 'PageUp'].includes(e.key)) travel(-1)
+  if (e.key === 'ArrowRight') step(1)
+  if (e.key === 'ArrowLeft') step(-1)
+  if (e.key === 'Escape' && onPaper) closeSequence()
+  if (e.key === 'Home') setLanding(true)
   if (e.key === 'End') go(studio)
 })
 
-async function behindScenes(film) {
+async function behindScenes(film, chapter = 0) {
   if (!film) return
   const { openProject } = await import('./process.js')
   if (player.open) player.close()
-  openProject(film, play)
+  openProject(film, play, chapter)
 }
 $('.actions .process-link').onclick = () => behindScenes(films[index])
 
@@ -256,6 +517,8 @@ const frames = thumbs.slice(1, 5).map((button) => {
   return frame
 })
 function intro() {
+  setLanding(true)
+  landingMotion?.progress(1)
   transition?.progress(1)
   $('main').inert = true
   $('#intro').hidden = false
@@ -320,13 +583,13 @@ function intro() {
       1.63,
     )
     .fromTo(
-      active,
+      'canvas',
       { scale: 1.16 },
       { scale: 1, duration: 1, ease: 'power3.out' },
       1.72,
     )
     .fromTo(
-      [caption(), 'header', 'footer'],
+      ['.manifesto > *', 'header', '#enter'],
       { opacity: 0, y: 35 },
       { opacity: 1, y: 0, duration: 0.54, stagger: 0.07, ease: 'power3.out' },
       1.97,

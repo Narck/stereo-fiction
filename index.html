@@ -25,7 +25,7 @@
       <div id="progress"></div>
       <button id="skip">Skip intro ↗</button>
     </div>
-    <main inert>
+    <main inert class="landing">
       <div id="screens" aria-hidden="true"></div>
       <header>
         <button id="home" aria-label="Stereo Fiction home">
@@ -38,7 +38,20 @@
         </nav>
         <button class="reel"><i></i> Showreel</button>
       </header>
-      <section id="feature">
+      <section id="overture" aria-label="Stereo Fiction studio">
+        <canvas aria-hidden="true"></canvas>
+        <div class="manifesto">
+          <div class="kicker">Independent creative studio</div>
+          <div class="script">Stories in</div>
+          <div class="display">Motion</div>
+          <div class="disciplines">
+            Film <span>✦</span> Music <span>✦</span> Character design
+          </div>
+        </div>
+        <button id="enter">Explore work <span>↓</span></button>
+        <button id="projector-toggle" aria-label="Pause film strips">Ⅱ</button>
+      </section>
+      <section id="feature" inert>
         <div aria-live="polite" aria-atomic="true">
           <div class="meta">
             <span id="genre"></span><b></b><span id="time"></span>
@@ -77,6 +90,12 @@
         </p>
         <a href="mailto:hello@stereofiction.com">hello@stereofiction.com ↗</a>
         <button id="replay">Replay intro ↻</button>
+      </section>
+      <section id="sequence" aria-labelledby="sequence-title" hidden>
+        <button class="back-cut">↑ &nbsp; <span></span></button>
+        <div class="triptych"></div>
+        <h2 id="sequence-title"><span></span><em></em></h2>
+        <button class="read-cut">Behind the scenes ↗</button>
       </section>
       <footer>
         <div class="controls">

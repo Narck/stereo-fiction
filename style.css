@@ -145,9 +145,11 @@ i {
 #feature,
 #studio {
   position: absolute;
-  top: 49%;
+  top: 0;
+  bottom: 2%;
+  height: fit-content;
+  margin-block: auto;
   left: calc(var(--edge) + 1vw);
-  translate: 0 -50%;
 }
 .meta,
 #explore,
@@ -304,7 +306,7 @@ footer {
 }
 #studio {
   width: min(600px, 80vw);
-  top: 50%;
+  bottom: 0;
   font-size: clamp(15px, 2.1vh, 21px);
   line-height: 1.55;
   font-weight: 500;
@@ -455,7 +457,7 @@ video {
   #feature {
     top: auto;
     bottom: 24%;
-    translate: none;
+    margin-block: 0;
     left: var(--edge);
   }
   h1 {
@@ -509,7 +511,7 @@ video {
   #studio {
     top: max(18%, 110px);
     max-height: calc(76% - max(18%, 110px));
-    translate: none;
+    margin-block: 0;
     width: 88vw;
   }
   #studio h2 {
