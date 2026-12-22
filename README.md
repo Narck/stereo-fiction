@@ -89,20 +89,9 @@ The six Twenty Eleven excerpts are 32 seconds long. Each entry in
 corresponding mono recording. Update the values when replacing a take and
 keep the recordings aligned so listeners can switch at the same timestamp.
 
-## Portfolio A — compact chapters
+## Portfolio production stories
 
-Open a film from its poster on `/portfolio/`. The title, credits and
-chapter tabs sit below the player. Switching tabs replaces only the notes
-and supporting media, so the film keeps its playback position. The two
-preview images on each row still take visitors straight to the matching
-chapter in the full production story.
-
-## Portfolio B — continuous production stories
-
-Visit `/portfolio/?view=story` to open each film at the head of its
+Visit `/portfolio/` to open each film at the head of its
 scrollable production story. The chapter links jump within the same
 dialog. Watch film returns to the current playback position. Opening a
 row preview goes straight to its study without starting the film.
-
-Use `/portfolio/?view=compact` or the plain portfolio URL for A.
-Both views share the same catalogue, media files and showreel.

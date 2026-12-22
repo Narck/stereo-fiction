@@ -2,15 +2,7 @@ import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/manrope/index.css'
 import '@fontsource/bodoni-moda/latin-400.css'
 import { openProject } from '../process.js'
-import {
-  add,
-  choose,
-  compare,
-  enter,
-  media,
-  print,
-  reduce,
-} from '../studies.js'
+import { add, media, reduce } from '../studies.js'
 import { videoControls } from '../video-controls.js'
 import { dialogMotion } from '../dialog-motion.js'
 import films from '../films.json'
@@ -54,7 +46,6 @@ const catalogue = document.querySelector('.catalogue')
 const project = document.querySelector('#project')
 const player = document.querySelector('#player')
 const stage = player.querySelector('.screen')
-const storyView = new URLSearchParams(location.search).get('view') === 'story'
 function pause(except) {
   stage.querySelectorAll('video,audio').forEach((el) => {
     if (el !== except) el.pause()
@@ -81,74 +72,13 @@ function cover(film) {
 
 function behindScenes(film, chapter, variation) {
   stopTrailer()
-  openProject(film, play, chapter ?? 'first', storyView ? mountFilm : null)
+  openProject(film, play, chapter, mountFilm)
   syncSample()
   if (!variation) return
   const section = project.querySelector('.part-' + chapter)
   if (project.dataset.design === 'post')
     section.querySelectorAll('.labels button')[variation].click()
   else section.querySelectorAll('.print')[variation].classList.add('featured')
-}
-
-// Only replace the notes and media when switching chapters. The film
-// keeps its playhead and the full scrollable story stays independent.
-function breakdown(parent, chapters) {
-  const tabs = add(parent, 'div', 'breakdown-tabs')
-  tabs.role = 'group'
-  tabs.ariaLabel = 'Production chapters'
-  const panel = add(parent, 'section', 'breakdown')
-  const buttons = chapters.map((chapter, i) => {
-    const button = add(tabs, 'button', '', chapter.title)
-    button.onclick = () => {
-      if (button.ariaPressed === 'true') return
-      buttons.forEach((tab, n) => (tab.ariaPressed = String(i === n)))
-      panel.querySelectorAll('audio,video').forEach((el) => el.pause())
-      panel.replaceChildren()
-      panel.ariaLabel = chapter.title
-      add(panel, 'p', 'summary', chapter.notes)
-      if (chapter.audio) {
-        const audio = add(panel, 'audio')
-        audio.controls = true
-        audio.preload = 'none'
-        const note = add(panel, 'p', 'take-note')
-        choose(
-          panel,
-          chapter.audio.map((take) => take.title),
-          (index) => {
-            const take = chapter.audio[index]
-            const playing = !audio.paused
-            const time = audio.currentTime
-            audio.src = media(take.file)
-            audio.currentTime = time
-            note.textContent = take.notes
-            if (playing) audio.play().catch(() => {})
-          },
-        )
-      } else if (chapter.clip) {
-        const clip = add(panel, 'video')
-        clip.muted = clip.loop = true
-        videoControls(clip)(
-          media(chapter.clip),
-          media('tracking.jpg'),
-          chapter.title,
-        )
-      } else if (chapter.comparison) {
-        compare(
-          panel,
-          chapter.comparison.map((file, n) => ({
-            file,
-            caption: n ? 'Processed' : 'Raw',
-          })),
-        )
-      } else {
-        const gallery = add(panel, 'div', 'chapter-images')
-        chapter.images.forEach((image) => print(gallery, image))
-      }
-      enter(panel)
-    }
-    return button
-  })
-  buttons[0].click()
 }
 
 function mountFilm(parent, film) {
@@ -166,7 +96,7 @@ function mountFilm(parent, film) {
 function play(film) {
   stopTrailer()
   const item = production[film.file]
-  if (storyView && item?.chapters.length) {
+  if (item?.chapters.length) {
     openProject(film, play, undefined, mountFilm)
     syncSample()
     return
@@ -176,7 +106,6 @@ function play(film) {
   add(details, 'h2', '', film.title).id = 'film-title'
   add(details, 'p', 'summary', film.description)
   add(details, 'p', 'credit-line', item?.roles ?? film.type)
-  if (item?.chapters.length) breakdown(details, item.chapters)
   viewer.open()
   player.scrollTop = 0
   syncSample()

@@ -19,15 +19,6 @@ export const showreel = {
   description: 'Selected performances from the studio.',
 }
 
-// Keep the chosen review link when visiting Home and coming back.
-if (!isPortfolio && returning && previous && previous.origin === other.origin) {
-  const view = previous.searchParams.get('view')
-  if (view === 'story' || view === 'compact') {
-    other.searchParams.set('view', view)
-    $('a[data-page]').href = other.href
-  }
-}
-
 $('#copy-email').onclick = async () => {
   const link = $('#email')
   try {

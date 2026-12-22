@@ -187,7 +187,7 @@ export function openProject(film, play, chapter, mountFilm) {
   studyResize.observe(project)
   sections.forEach((section) => studyResize.observe(section))
   if (video) studyResize.observe(video.closest('.film-opening'))
-  jump(chapter === 'first' && video ? order[0] : chapter, true)
+  jump(chapter, true)
   measure()
   if (video && chapter === undefined) watch()
 }
