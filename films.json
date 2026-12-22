@@ -5,6 +5,7 @@
     "time": "01:35",
     "description": "A fictional Seattle grunge band with an original song, a distinct visual identity and a live performance that feels pulled from the early 2000s.",
     "image": "cover.webp",
+    "focus": "73%",
     "srcset": "/cover-hd.avif 1920w, /cover-qhd.avif 2560w, /cover-4k.avif 3840w",
     "thumbnail": "preview-0.webp",
     "file": "0.mp4",
@@ -23,6 +24,7 @@
     "time": "02:02",
     "description": "A minimalist music video built around a single performance. Ivory satin, illuminated glass and a seemingly infinite black environment keep the focus on the artist and the music.",
     "image": "laura.jpg",
+    "framing": "portrait",
     "file": "3.mp4",
     "thumbnail": "preview-3.webp",
     "sequence": {
@@ -41,6 +43,7 @@
     "time": "00:14",
     "description": "A crossover between two unlikely opponents, reimagined through the rubber suits, miniature landscapes and practical effects aesthetic of classic Japanese monster cinema.",
     "image": "1.jpg",
+    "framing": "duel",
     "file": "1.mp4",
     "thumbnail": "preview-1.webp",
     "sequence": {
@@ -58,6 +61,8 @@
     "time": "00:56",
     "description": "Rose brings a live-action look to a world built around the visual limitations of 1990s video games. Practical textures, low-poly environments and an original soundtrack bring the nostalgia of the Nintendo 64 era into a cinematic setting.",
     "image": "rose.webp",
+    "focus": "85%",
+    "framing": "runner",
     "file": "rose64-final.mp4",
     "thumbnail": "preview-rose64-final.webp",
     "sequence": {
@@ -97,6 +102,8 @@
     "time": "00:40",
     "description": "An animated holiday campaign following Wishy and Pip through a series of Christmas adventures. Fifty short films exploring four distinct animation styles, produced over 19 days.",
     "image": "4.jpg",
+    "focus": "88%",
+    "framing": "flight",
     "file": "4.mp4",
     "thumbnail": "preview-4.webp",
     "sequence": {

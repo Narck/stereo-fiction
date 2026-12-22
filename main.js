@@ -45,16 +45,18 @@ const thumbs = films.map((film, i) => {
 
 // Keep the full programme in document order. Only fetch the stills as
 // their section approaches, regardless of which direction we arrive from.
+function loadStills(section) {
+  for (const img of section.querySelectorAll('img[data-src]')) {
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset
+    img.src = img.dataset.src
+    delete img.dataset.src
+  }
+  near.unobserve(section)
+}
 const near = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      const section = entry.target
-      for (const img of section.querySelectorAll('img[data-src]')) {
-        if (img.dataset.srcset) img.srcset = img.dataset.srcset
-        img.src = img.dataset.src
-      }
-      near.unobserve(section)
+      if (entry.isIntersecting) loadStills(entry.target)
     }
   },
   { rootMargin: '70% 0px' },
@@ -73,6 +75,7 @@ function still(parent, file, srcset) {
   }
   img.dataset.src = '/' + file
   parent.append(img)
+  return img
 }
 
 const chapters = films.map((film, i) => {
@@ -81,7 +84,14 @@ const chapters = films.map((film, i) => {
   const cover = find('.cover')
   const paper = find('.sequence')
   cover.style.background = films[i - 1]?.sequence?.paper ?? '#080708'
-  still(find('.layer'), film.image, film.srcset)
+  const photo = still(find('.layer'), film.image, film.srcset)
+  // Keep the filmstrip still visible during a long jump on a slow connection.
+  if (film.thumbnail) photo.src = '/' + film.thumbnail
+  // Paint the replacement in the same frame as the cover, especially when
+  // jumping past a horizontal strip after rotating the phone.
+  if (!film.srcset) photo.decoding = 'sync'
+  if (film.focus) cover.style.setProperty('--focus', film.focus)
+  if (film.framing) cover.dataset.framing = film.framing
   find('.genre').textContent = film.type.split(' · ')[0]
   find('.time').textContent = film.time
   find('.spark path').setAttribute('pathLength', 1)
@@ -137,6 +147,7 @@ const hero = $('#overture')
 const bio = $('#studio')
 const contact = $('#contact')
 function go(i) {
+  if (chapters[i]) loadStills(chapters[i].cover)
   const target =
     i < 0 ? hero : i === studio ? bio : i > studio ? contact : chapters[i].cover
   target.scrollIntoView({

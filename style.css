@@ -369,17 +369,44 @@ video {
     gap: 7px;
   }
   .layer img {
-    object-position: 67% center;
-    height: 82%;
+    object-position: var(--focus, 50%) center;
+    height: 74%;
     mask-image: linear-gradient(black 58%, transparent);
   }
   .layer:after {
     background: linear-gradient(
       #080307a6,
       transparent 30%,
-      #08040760 43%,
+      #08040730 43%,
       #090608f7 93%
     );
+  }
+  /* Hold both sides of the action in frame on tall displays. */
+  [data-framing]:not([data-framing='portrait']) .layer img {
+    position: absolute;
+  }
+  [data-framing='runner'] .layer img {
+    top: 13%;
+    height: 66%;
+    mask-image: linear-gradient(transparent, black 14% 64%, transparent);
+  }
+  [data-framing='duel'] .layer img {
+    height: min(68vw, 52%);
+    top: max(13%, 40% - 34vw);
+    mask-image: linear-gradient(transparent, black 24% 78%, transparent);
+  }
+  @media (max-aspect-ratio: 3/4) {
+    .cover .feature {
+      bottom: 12%;
+    }
+    [data-framing='portrait'] .layer img {
+      height: 69%;
+    }
+  }
+  [data-framing='flight'] .layer img {
+    top: 17%;
+    height: min(105vw, 51%);
+    mask-image: linear-gradient(transparent, black 9% 80%, transparent);
   }
   .feature {
     top: auto;
@@ -439,6 +466,30 @@ video {
   }
 }
 @media (max-height: 560px) and (orientation: landscape) {
+  [data-framing='duel'] .layer img,
+  [data-framing='portrait'] .layer img,
+  [data-framing='flight'] .layer img {
+    position: absolute;
+    right: 0;
+    width: 70%;
+    mask-image: linear-gradient(to right, transparent, black 24%);
+  }
+  [data-framing='flight'] .layer img {
+    top: 12%;
+    height: 88%;
+    object-position: 74% top;
+    mask-image:
+      linear-gradient(to right, transparent, black 25%),
+      linear-gradient(transparent, black 9%);
+    mask-composite: intersect;
+  }
+  [data-framing='runner'] .layer img {
+    position: absolute;
+    top: 11%;
+    height: 89%;
+    object-position: center top;
+    mask-image: linear-gradient(transparent, black 10%);
+  }
   header {
     font-size: 12px;
     top: 2%;
