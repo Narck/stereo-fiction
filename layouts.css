@@ -421,7 +421,13 @@ nav {
   align-items: center;
   justify-content: space-between;
 }
-.signoff img {
+.signature {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  font-size: clamp(13px, 1vw, 16px);
+}
+.signature img {
   width: clamp(115px, 12vw, 220px);
 }
 @media (max-width: 800px) and (orientation: portrait) {
