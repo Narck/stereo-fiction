@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b0b" />
+    <meta
+      name="description"
+      content="Films, music and character design by Jeff, creative director and music producer in North Carolina."
+    />
+    <title>Stereo Fiction — Selected Films</title>
+    <link rel="preload" as="image" href="/cover.jpg" />
+    <link rel="icon" href="/eye.svg" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <div id="intro">
+      <div id="lockup"></div>
+      <div id="progress"></div>
+      <button id="skip">Skip intro ↗</button>
+    </div>
+    <main inert>
+      <div id="screens" aria-hidden="true"></div>
+      <header>
+        <button id="home" aria-label="Stereo Fiction home">
+          <img src="/logo.svg" alt="Stereo Fiction" />
+        </button>
+        <nav>
+          <button id="work">Work</button>
+          <button id="about">Studio</button>
+          <a href="mailto:hello@stereofiction.com">Contact <span>↗</span></a>
+        </nav>
+        <button class="reel"><i></i> Showreel</button>
+      </header>
+      <section id="feature">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="meta">
+            <span id="genre"></span><b></b><span id="time"></span>
+          </div>
+          <div class="title">
+            <h1></h1>
+            <svg class="spark" viewBox="0 0 120 124" aria-hidden="true">
+              <path
+                d="M66 4 Q51 52 6 62 Q49 55 42 116 Q60 63 108 54 Q58 62 66 4Z M83 30 L99 11 M90 39 L116 32 M21 86 L6 105"
+              />
+            </svg>
+          </div>
+        </div>
+        <button class="watch">
+          <span><i></i></span>Watch film
+        </button>
+      </section>
+      <section id="studio" tabindex="0" hidden>
+        <div class="meta">Independent creative studio</div>
+        <h2>I'm Jeff.</h2>
+        <p>
+          I’m a creative director and music producer based in North Carolina.
+          After six years running a production house in Nashville, I started
+          Stereo Fiction to bring film, music and character design under one
+          roof.
+        </p>
+        <p>
+          I work with brands and agencies on character-led campaigns, music
+          videos and original shorts. I direct the visuals, produce the music
+          and shape the final edit.
+        </p>
+        <a href="mailto:hello@stereofiction.com">hello@stereofiction.com ↗</a>
+        <button id="replay">Replay intro ↻</button>
+      </section>
+      <footer>
+        <div class="controls">
+          <button id="prev" aria-label="Previous project">←</button>
+          <button id="next" aria-label="Next project">→</button>
+          <div class="count">
+            <span id="current"></span><span class="line"></span
+            ><span id="total"></span>
+          </div>
+        </div>
+        <div id="strip" role="group" aria-label="Selected films"></div>
+        <button id="explore">
+          <span>Scroll to explore</span><strong>Swipe</strong><em>↓</em>
+        </button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="film-title">
+      <button id="close" aria-label="Close player">×</button>
+      <video controls playsinline></video>
+      <div class="details">
+        <div>
+          <h2 id="film-title"></h2>
+          <div id="credit"></div>
+        </div>
+        <p></p>
+      </div>
+    </dialog>
+  </body>
+</html>
