@@ -65,9 +65,6 @@ main {
     linear-gradient(90deg, #090509ad, transparent 70%),
     linear-gradient(#0604079c, transparent 23%, transparent 53%, #090609ec 100%);
 }
-header,
-nav,
-.reel,
 .watch,
 .meta,
 #strip,
@@ -75,57 +72,12 @@ nav,
   display: flex;
   align-items: center;
 }
-header {
-  position: fixed;
-  left: var(--edge);
-  right: calc(var(--edge) + var(--gutter));
-  justify-content: space-between;
-  z-index: 2;
-}
-header {
-  top: 4.4%;
-  font-size: 15px;
-}
-#home img {
-  display: block;
-  width: clamp(190px, 17vw, 310px);
-}
-nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-nav {
-  gap: 3.1vw;
-}
-nav button,
-nav a {
-  position: relative;
-  padding: 10px 0;
-}
-nav span {
-  font-size: 17px;
-}
-nav [aria-current='true']:before,
 .meta:before {
   content: '';
   background: var(--gold);
   width: 7px;
   height: 7px;
   border-radius: 50%;
-}
-nav [aria-current='true']:before {
-  position: absolute;
-  left: -15px;
-  top: calc(50% - 3px);
-}
-.reel {
-  border: 1px solid #fff6e38c;
-  border-radius: 40px;
-}
-.reel {
-  gap: 11px;
-  padding: 13px 23px;
 }
 i {
   display: block;
@@ -209,10 +161,6 @@ h1 {
 }
 .watch:hover span {
   transform: scale(1.13);
-}
-.reel:hover {
-  background: var(--paper);
-  color: #120a09;
 }
 #strip {
   gap: 0.65vw;
@@ -365,23 +313,6 @@ video {
   :root {
     --edge: 6vw;
   }
-  header {
-    top: 3%;
-    font-size: 13px;
-  }
-  #home img {
-    width: 47vw;
-  }
-  nav {
-    top: calc(100% + 10px);
-    gap: 26px;
-    left: 15px;
-    transform: none;
-  }
-  .reel {
-    padding: 10px 15px;
-    gap: 7px;
-  }
   .layer img {
     object-position: var(--focus, 50%) center;
     height: 74%;
@@ -503,16 +434,6 @@ video {
     height: 89%;
     object-position: center top;
     mask-image: linear-gradient(transparent, black 10%);
-  }
-  header {
-    font-size: 12px;
-    top: 2%;
-  }
-  #home img {
-    width: 23vw;
-  }
-  .reel {
-    padding: 7px 13px;
   }
   .meta {
     font-size: 9px;

@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import './sequence.css'
 import './layouts.css'
+import { returning, showreel } from './site.js'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projector } from './projector.js'
@@ -159,20 +160,6 @@ $('#return').onclick = $('#home').onclick = () => go(-1)
 $('#enter').onclick = $('#work').onclick = () => go(0)
 $('#about').onclick = () => go(studio)
 $('#contact-link').onclick = () => go(studio + 1)
-$('#copy-email').onclick = async () => {
-  const link = $('#email')
-  try {
-    await navigator.clipboard.writeText(link.getAttribute('href').slice(7))
-    $('#copy-status').textContent = 'Email copied'
-  } catch {
-    const range = document.createRange()
-    range.setStart(link, 0)
-    range.setEndBefore(link.querySelector('span'))
-    window.getSelection().removeAllRanges()
-    window.getSelection().addRange(range)
-    $('#copy-status').textContent = 'Email selected. Use Copy to save it.'
-  }
-}
 window.addEventListener('keydown', (e) => {
   if (
     document.querySelector('dialog[open]') ||
@@ -448,13 +435,7 @@ function play(film) {
   prepareVideo(film.file, poster ?? 'showreel.jpg', film.title)
   screening.open()
 }
-$('.reel').onclick = () =>
-  play({
-    title: 'Showreel',
-    file: 'reel-performance.mp4',
-    type: 'Stereo Fiction · 00:18',
-    description: 'Selected performances from the studio.',
-  })
+$('.reel').onclick = () => play(showreel)
 $('#close').onclick = screening.close
 player.onclose = () => {
   video.pause()
@@ -499,7 +480,7 @@ const frames = thumbs.slice(1, 5).map((button) => {
   $('#intro').prepend(frame)
   return frame
 })
-function intro() {
+function intro(skip = false) {
   document.documentElement.classList.add('opening')
   $('main').inert = true
   window.scrollTo({ top: 0, behavior: 'instant' })
@@ -632,8 +613,8 @@ function intro() {
       { opacity: 1, y: 0, duration: 0.54, stagger: 0.07, ease: 'power3.out' },
       2.16,
     )
-  if (reduce.matches) opening.progress(1)
+  if (reduce.matches || skip) opening.progress(1)
 }
 $('#skip').onclick = () => opening.progress(1)
-$('#replay').onclick = intro
-intro()
+$('#replay').onclick = () => intro()
+intro(returning)

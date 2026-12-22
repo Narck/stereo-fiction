@@ -298,40 +298,13 @@
   color: #151112;
   background: #ffc20b;
 }
-nav a {
-  font-weight: 800;
-}
-nav {
-  white-space: nowrap;
-  gap: clamp(20px, 2.4vw, 48px);
-}
 @media (max-width: 1050px) {
-  nav {
-    left: 52%;
-    font-size: 13px;
-  }
   .actions .process-link {
     font-size: 13px;
     padding: 13px 15px;
   }
 }
 @media (max-width: 800px) {
-  nav {
-    font-size: clamp(10px, 3vw, 13px);
-    left: 0;
-    gap: 0;
-    justify-content: space-between;
-    width: 100%;
-    top: calc(100% + 6px);
-    transform: none;
-  }
-  nav [aria-current='true']:before {
-    left: 0;
-    top: auto;
-    bottom: 3px;
-    height: 2px;
-    width: 100%;
-  }
   .sequence .read-cut {
     font-size: 16px;
   }
@@ -348,109 +321,12 @@ nav {
     padding: 10px 20px;
     bottom: 5%;
   }
-  nav {
-    top: 0;
-    left: 51%;
-    transform: translateX(-50%);
-    width: auto;
-    gap: 14px;
-    font-size: 10px;
-  }
   .actions .process-link {
     font-size: 12px;
     padding: 10px 13px;
   }
 }
-#contact {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  position: relative;
-  background: #ffc20b;
-  color: #100d0b;
-  text-align: center;
-  padding: 18svh 3vw 13svh;
-}
-.invitation h2 {
-  font:
-    400 min(8vw, 13svh)/1.1 'Pinyon Script',
-    cursive;
-  text-transform: none;
-  letter-spacing: 0;
-}
-#email {
-  display: block;
-  font:
-    400 8.75vw/1.26 Anton,
-    sans-serif;
-  letter-spacing: -0.03em;
-  margin: 4vh auto;
-  white-space: nowrap;
-}
-#email span {
-  display: inline-block;
-  font: 400 0.9em Arial;
-  margin-left: 0.14em;
-  transition: transform 0.35s;
-}
-#email:hover span {
-  transform: translate(6%, -10%);
-}
-#contact :is(a, button):hover {
-  color: #502506;
-}
-#contact :focus-visible {
-  outline-color: #151112;
-}
-#copy-email {
-  font-size: 15px;
-  border: 1px solid;
-  padding: 13px 26px;
-  border-radius: 60px;
-}
-#copy-status {
-  min-height: 32px;
-  padding: 10px;
-}
-.signoff {
-  position: absolute;
-  bottom: 5%;
-  left: var(--edge);
-  right: var(--edge);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.signature {
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-  font-size: clamp(13px, 1vw, 16px);
-}
-.signature img {
-  width: clamp(115px, 12vw, 220px);
-}
 @media (max-width: 800px) and (orientation: portrait) {
-  #email {
-    font-size: 11.5vw;
-    white-space: normal;
-    width: 94vw;
-    overflow-wrap: normal;
-    line-height: 1.28;
-  }
-  #email span {
-    display: none;
-  }
-  .invitation h2 {
-    font-size: 15vw;
-  }
-  .signoff {
-    font-size: 12px;
-  }
-}
-.signoff img,
-.ending #home img {
-  filter: brightness(0);
 }
 .triptych button span {
   display: none;

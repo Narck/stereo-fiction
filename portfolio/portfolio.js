@@ -1,15 +1,15 @@
 import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/manrope/index.css'
 import '@fontsource/bodoni-moda/latin-400.css'
-import '../process.css'
-import '../editions.css'
-import { designs } from '../editions.js'
-import { add, media, enter, reduce } from '../studies.js'
+import { openProject } from '../process.js'
+import { add, media, reduce } from '../studies.js'
 import { videoControls } from '../video-controls.js'
 import { dialogMotion } from '../dialog-motion.js'
 import films from '../films.json'
 import production from '../production.json'
 import './portfolio.css'
+import { returning, showreel } from '../site.js'
+import { gsap } from 'gsap'
 
 // Each pair points to a production chapter and, where needed, a specific
 // variation inside it. The order here is independent of the home page.
@@ -44,81 +44,66 @@ const selection = [
 const root = document.documentElement.dataset.mediaRoot
 const catalogue = document.querySelector('.catalogue')
 const project = document.querySelector('#project')
-const tabs = project.querySelector('.chapters')
-const material = project.querySelector('.material')
-const title = project.querySelector('h2')
-const pause = () =>
-  material.querySelectorAll('video,audio').forEach((el) => el.pause())
+const player = document.querySelector('#player')
+const stage = player.querySelector('.screen')
+const processLink = player.querySelector('.process-link')
+const pause = () => stage.querySelector('video')?.pause()
 const viewer = dialogMotion(
-  project,
-  { opacity: 0, y: 24 },
-  { opacity: 1, y: 0 },
+  player,
+  { clipPath: 'inset(50% 0)' },
+  { clipPath: 'inset(0% 0)' },
   pause,
 )
-project.querySelector('.dismiss').onclick = viewer.close
-project.onclick = (event) => {
-  if (event.target === project) viewer.close()
-}
-project.onclose = () => {
+player.querySelector('.dismiss').onclick = viewer.close
+player.onclose = () => {
   pause()
-  material.replaceChildren()
-  tabs.replaceChildren()
+  stage.replaceChildren()
   syncSample()
 }
+project.addEventListener('close', syncSample)
 
 function cover(film) {
   return root + (film.file === '0.mp4' ? 'performance.jpg' : film.image)
 }
 
-function screen(film, item) {
-  const stage = add(material, 'div', 'screen')
-  const player = add(stage, 'video')
-  const poster = item.design === 'meadow' ? media('portrait.jpg') : cover(film)
-  videoControls(player)(root + film.file, poster, film.title)
-  add(stage, 'p', 'summary', film.description)
-  add(stage, 'p', 'credit-line', item.roles)
-  // Keep the first play in the initiating click so mobile browsers can
-  // start with sound. The custom control remains available if play fails.
-  player.controls = true
-  player.play().catch(() => {})
+function behindScenes(film, chapter, variation) {
+  stopTrailer()
+  openProject(film, play, chapter)
+  syncSample()
+  if (!variation) return
+  const section = project.querySelector('.part-' + chapter)
+  if (project.dataset.design === 'post')
+    section.querySelectorAll('.labels button')[variation].click()
+  else section.querySelectorAll('.print')[variation].classList.add('featured')
 }
 
-function open(film, chapter = -1, variation = 0) {
-  const item = production[film.file]
-  title.textContent = film.title
-  project.dataset.design = item.design
-  function show(key, choice = 0) {
-    pause()
-    material.replaceChildren()
-    project.scrollTop = 0
-    const active = tabs.children[key + 1]
-    Array.from(tabs.children).forEach(
-      (button) => (button.ariaPressed = String(button === active)),
-    )
-    active.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    if (key < 0) return screen(film, item)
-    const data = item.chapters[key]
-    const study = add(material, 'section', 'study part-' + key)
-    designs[item.design][key](study, data, show)
-    add(study, 'p', 'notes', data.notes)
-    if (item.design === 'post' && choice)
-      study.querySelectorAll('.labels button')[choice].click()
-    if (choice && key === 0 && ['arena', 'board'].includes(item.design)) {
-      const selected = study.querySelectorAll('.print')[choice]
-      selected.classList.add('featured')
-    }
-    enter(study)
-  }
-  const labels = ['▶ Watch film', ...item.chapters.map((c) => c.title)]
-  labels.forEach((text, i) => {
-    const tab = add(tabs, 'button', '', text)
-    tab.onclick = () => show(i - 1)
-  })
+function play(film) {
   stopTrailer()
+  const item = production[film.file]
+  player.querySelector('h2').textContent = film.title
+  processLink.hidden = !item
+  processLink.onclick = async () => {
+    await viewer.close()
+    if (!project.open) behindScenes(film)
+  }
+  const portrait = item?.design === 'meadow'
+  stage.classList.toggle('portrait', portrait)
+  const video = add(stage, 'video')
+  videoControls(video)(
+    root + film.file,
+    portrait ? media('portrait.jpg') : cover(film),
+    film.title,
+  )
+  add(stage, 'p', 'summary', film.description)
+  add(stage, 'p', 'credit-line', item?.roles ?? film.type)
   viewer.open()
+  player.scrollTop = 0
   syncSample()
-  show(chapter, variation)
+  video.controls = true
+  video.play().catch(() => {})
 }
+
+document.querySelector('.reel').onclick = () => play(showreel)
 
 let sample
 let stopTrailer = () => {}
@@ -143,7 +128,7 @@ function trailer(row, frame, file) {
     stopTrailer()
     stopTrailer = clear
     timer = setTimeout(() => {
-      if (project.open || document.hidden) return
+      if (project.open || player.open || document.hidden) return
       clip = add(frame, 'video')
       clip.muted = clip.playsInline = clip.loop = true
       clip.src = root + 'clips/' + file
@@ -159,6 +144,7 @@ function syncSample() {
   if (
     inView &&
     !project.open &&
+    !player.open &&
     !document.hidden &&
     !reduce.matches &&
     !navigator.connection?.saveData
@@ -190,7 +176,7 @@ function preview(parent, film, [label, name, key, variation]) {
     image.src = poster
   }
   add(button, 'span', '', label)
-  button.onclick = () => open(film, key, variation)
+  button.onclick = () => behindScenes(film, key, variation)
 }
 
 for (const [file, ...samples] of selection) {
@@ -214,11 +200,56 @@ for (const [file, ...samples] of selection) {
   add(meta, 'span', '', film.time)
   add(info, 'p', 'summary', film.description)
   add(info, 'p', 'credit-line', item.roles)
+  const behind = add(info, 'button', 'process-link', 'Behind the scenes ↗')
+  behind.setAttribute('aria-haspopup', 'dialog')
+  behind.onclick = () => behindScenes(film)
   const strip = add(info, 'div', 'samples')
   samples.forEach((s) => preview(strip, film, s))
   row.onclick = (event) => {
-    if (event.target.closest('.sample')) return
+    if (event.target.closest('.sample, .process-link')) return
     if (event.target.closest('.lead') || !window.getSelection().toString())
-      open(film)
+      play(film)
   }
+}
+
+const main = document.querySelector('main')
+const studio = document.querySelector('#studio')
+const footer = document.querySelector('#contact')
+const links = [...document.querySelectorAll('.site-header nav a')]
+function sectionState() {
+  const top = footer.getBoundingClientRect().top
+  const center = innerHeight / 2
+  const current =
+    top <= center ? 3 : studio.getBoundingClientRect().top <= center ? 2 : 1
+  const printed =
+    top <=
+    document.querySelector('.site-header nav').getBoundingClientRect().bottom
+  main.classList.toggle('printed', printed)
+  main.classList.toggle('ending', printed)
+  if (links[current].ariaCurrent !== 'true')
+    links.forEach((link, i) => (link.ariaCurrent = String(i === current)))
+}
+window.addEventListener('scroll', sectionState, { passive: true })
+window.addEventListener('resize', sectionState)
+sectionState()
+
+if (!reduce.matches) {
+  gsap
+    .timeline({ delay: returning ? 0.22 : 0, defaults: { ease: 'power3.out' } })
+    .from(
+      '#selected svg',
+      { scale: 0, rotation: -100, duration: 0.6, transformOrigin: '50% 50%' },
+      0,
+    )
+    .from('#selected', { opacity: 0, y: 18, duration: 0.45 }, 0)
+    .from(
+      '.entry:first-child .lead',
+      { clipPath: 'inset(0 100% 0 0)', duration: 0.62, clearProps: 'clipPath' },
+      0.05,
+    )
+    .from(
+      '.entry:first-child .info > *',
+      { opacity: 0, y: 16, stagger: 0.045, duration: 0.42 },
+      0.12,
+    )
 }

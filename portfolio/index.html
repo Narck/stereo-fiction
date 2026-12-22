@@ -14,6 +14,18 @@
   </head>
   <body id="top">
     <main>
+      <header class="site-header">
+        <a href="../" data-page id="home" aria-label="Stereo Fiction home">
+          <img src="/logo.svg" alt="Stereo Fiction" />
+        </a>
+        <nav>
+          <a data-page href="../">Home</a>
+          <a href="#top" aria-current="true">Portfolio</a>
+          <a href="#studio">About Me</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="reel"><i></i> Showreel</button>
+      </header>
       <section id="work" aria-labelledby="selected">
         <h1 id="selected">
           <svg viewBox="540 462 59 51" aria-hidden="true">
@@ -44,27 +56,51 @@
       </section>
     </main>
     <footer id="contact">
-      <p class="label">Start a project</p>
-      <a href="mailto:hello@stereofiction.com">hello@stereofiction.com</a>
-      <div>
-        <a href="../" aria-label="Stereo Fiction home"
-          ><img src="/eye.svg" alt="" width="50"
-        /></a>
-        © Stereo Fiction 2026
-        <a href="#top">Back to top ↑</a>
+      <div class="invitation">
+        <h2>Start a project</h2>
+        <a id="email" href="mailto:hello@stereofiction.com"
+          >hello@<wbr />stereofiction.com<span aria-hidden="true">↗</span></a
+        >
+        <button id="copy-email">Copy email</button>
+        <div id="copy-status" role="status"></div>
+      </div>
+      <div class="signoff">
+        <a id="return" href="#top">Back to top ↑</a>
+        <div class="signature">
+          <img src="/ink.svg" alt="" />
+          <small>© Stereo Fiction 2026</small>
+        </div>
       </div>
     </footer>
+
+    <dialog id="player" aria-labelledby="film-title">
+      <div class="case-header">
+        <h2 id="film-title"></h2>
+        <button class="process-link" aria-haspopup="dialog">
+          Behind the scenes ↗
+        </button>
+        <button class="dismiss" aria-label="Close film" autofocus>×</button>
+      </div>
+      <div class="screen"></div>
+    </dialog>
     <dialog id="project" aria-labelledby="project-title">
-      <header class="case-header">
+      <div class="project-top">
         <h2 id="project-title"></h2>
-        <button class="dismiss" aria-label="Close project" autofocus>×</button>
         <div
           class="chapters"
           role="group"
-          aria-label="Film and production chapters"
+          aria-label="Production chapters"
         ></div>
-      </header>
+        <button class="screening">▶ &nbsp; Watch film</button>
+        <button class="dismiss" aria-label="Close project" autofocus>×</button>
+      </div>
       <div class="material"></div>
+      <div class="credits">
+        <div class="byline"></div>
+        <p class="synopsis"></p>
+        <p class="roles"></p>
+        <button class="screening">▶ &nbsp; Watch film</button>
+      </div>
     </dialog>
     <dialog id="still" aria-labelledby="caption">
       <button class="dismiss" aria-label="Close image">×</button>
