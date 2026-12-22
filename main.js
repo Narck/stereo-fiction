@@ -7,6 +7,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projector } from './projector.js'
 import { setupScrollbar } from './scrollbar.js'
+import { videoControls } from './video-controls.js'
 import { dialogMotion } from './dialog-motion.js'
 import logo from './logo.svg?raw'
 import films from './films.json'
@@ -19,6 +20,7 @@ const studio = films.length
 document.documentElement.style.setProperty('--films', studio)
 const player = $('dialog')
 const video = $('video')
+const prepareVideo = videoControls(video)
 const screening = dialogMotion(
   player,
   { clipPath: 'inset(50% 0 50%)', opacity: 0 },
@@ -383,11 +385,19 @@ ScrollTrigger.create({
   onUpdate: locate,
   onRefresh: locate,
 })
-setupScrollbar($('#reading'), [
-  ...chapters.map(({ cover }) => cover),
-  bio,
-  contact,
-])
+setupScrollbar(
+  $('#reading'),
+  [
+    ...chapters.map(({ cover }, i) => ({
+      section: cover,
+      title: films[i].title,
+      image: thumbs[i].firstChild.src,
+    })),
+    { section: bio, title: 'About Me', image: '/logo.svg' },
+    { section: contact, title: 'Contact', image: '/ink.svg' },
+  ],
+  go,
+)
 document.fonts.ready.then(() => ScrollTrigger.refresh())
 async function behindScenes(film, chapter) {
   if (!film) return
@@ -403,9 +413,10 @@ function play(film) {
   $('#film-title').textContent = film.title
   $('#credit').textContent = film.type
   $('.details p').textContent = film.description
-  video.src = '/' + film.file
+  const poster =
+    film.file === 'rose64-final.mp4' ? 'process/portrait.jpg' : film.image
+  prepareVideo('/' + film.file, '/' + (poster ?? 'showreel.jpg'), film.title)
   screening.open()
-  video.play().catch(() => video.focus())
 }
 $('.reel').onclick = () =>
   play({

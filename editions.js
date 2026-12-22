@@ -1,3 +1,4 @@
+import { videoControls } from './video-controls.js'
 import {
   add,
   media,
@@ -311,9 +312,7 @@ function tracking(section, { clip }) {
   heading(section, 'World 01   /   Mask pass', 'Motion tracking')
   const v = add(section, 'video')
   v.controls = v.playsInline = v.loop = v.muted = true
-  v.preload = 'none'
-  v.poster = media('raw.jpg')
-  v.src = media(clip)
+  videoControls(v)(media(clip), media('tracking.jpg'), 'Motion tracking')
 }
 function grading(section, { comparison }) {
   const words = add(section, 'div')

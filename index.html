@@ -52,18 +52,20 @@
       <button id="skip">Skip intro ↗</button>
     </div>
     <main id="portfolio" inert class="landing">
-      <div
-        id="reading"
-        role="scrollbar"
-        aria-label="Portfolio position"
-        aria-controls="portfolio"
-        aria-orientation="vertical"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-        tabindex="0"
-      >
-        <div class="rail-track"><div class="rail-thumb"></div></div>
+      <div id="reading">
+        <div class="rail-track">
+          <div
+            class="rail-thumb"
+            role="scrollbar"
+            aria-label="Portfolio position"
+            aria-controls="portfolio"
+            aria-orientation="vertical"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            tabindex="0"
+          ></div>
+        </div>
       </div>
       <header>
         <button id="home" aria-label="Stereo Fiction home">
@@ -165,7 +167,7 @@
     </main>
     <dialog id="player" aria-labelledby="film-title">
       <button id="close" aria-label="Close player">×</button>
-      <video controls playsinline></video>
+      <video controls playsinline preload="metadata"></video>
       <div class="details">
         <div>
           <h2 id="film-title"></h2>

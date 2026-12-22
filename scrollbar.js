@@ -1,9 +1,22 @@
-export function setupScrollbar(rail, chapters) {
+export function setupScrollbar(rail, chapters, go) {
   const track = rail.querySelector('.rail-track')
   const thumb = track.querySelector('.rail-thumb')
-  const stops = chapters.map(() =>
-    track.appendChild(document.createElement('span')),
-  )
+  const stops = chapters.map(({ title, image }, i) => {
+    const stop = document.createElement('button')
+    stop.className = 'rail-stop'
+    stop.ariaLabel = 'Go to ' + title
+    const preview = document.createElement('span')
+    preview.className = 'rail-preview'
+    const poster = new Image()
+    poster.alt = ''
+    poster.src = image
+    if (image.endsWith('.svg')) poster.className = 'wordmark'
+    preview.append(poster, title + ' ↗')
+    stop.append(preview)
+    stop.onclick = () => go(i)
+    track.append(stop)
+    return stop
+  })
   let extent = 0
   let travel = 0
   let grip = 0
@@ -11,7 +24,7 @@ export function setupScrollbar(rail, chapters) {
   function sync() {
     const fraction = extent ? Math.max(0, Math.min(1, scrollY / extent)) : 0
     thumb.style.transform = 'translateY(' + travel * fraction + 'px)'
-    rail.ariaValueNow = String(Math.round(fraction * 100))
+    thumb.ariaValueNow = String(Math.round(fraction * 100))
   }
 
   function measure() {
@@ -25,10 +38,17 @@ export function setupScrollbar(rail, chapters) {
     thumb.style.height = length + 'px'
     // Mark the center of the handle at each film's actual scroll offset.
     // The horizontal studies occupy more page height than a normal spread.
-    chapters.forEach((section, i) => {
+    chapters.forEach(({ section }, i) => {
       const start = section.getBoundingClientRect().top + scrollY
       const ratio = extent ? Math.min(1, start / extent) : 0
-      stops[i].style.top = length / 2 + travel * ratio + 'px'
+      const y = length / 2 + travel * ratio
+      stops[i].style.top = y + 'px'
+      stops[i].style.setProperty(
+        '--shift',
+        Math.max(85 - y, Math.min(0, track.clientHeight - y - 85)) + 'px',
+      )
+      stops[i].style.height =
+        Math.min(30, Math.max(10, track.clientHeight * 0.045)) + 'px'
     })
     sync()
   }
@@ -43,7 +63,12 @@ export function setupScrollbar(rail, chapters) {
   }
 
   rail.onpointerdown = (event) => {
-    if (event.button !== 0 || !event.isPrimary) return
+    if (
+      event.button !== 0 ||
+      !event.isPrimary ||
+      event.target.closest('.rail-stop')
+    )
+      return
     const rect = thumb.getBoundingClientRect()
     grip =
       event.clientY >= rect.top && event.clientY <= rect.bottom
@@ -55,7 +80,7 @@ export function setupScrollbar(rail, chapters) {
   }
   rail.onpointermove = seek
   rail.onlostpointercapture = () => rail.classList.remove('dragging')
-  rail.onkeydown = (event) => {
+  thumb.onkeydown = (event) => {
     const positions = {
       ArrowUp: scrollY - 48,
       ArrowDown: scrollY + 48,

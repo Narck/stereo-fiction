@@ -488,8 +488,9 @@
   font: 700 14px monospace;
 }
 [data-design='meadow'] video {
-  height: 60svh;
-  max-width: 760px;
+  height: auto;
+  aspect-ratio: 540/372;
+  max-width: min(760px, 88svh);
   margin: auto;
   border: 4px solid #aebafa;
 }
