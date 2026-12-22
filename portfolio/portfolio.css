@@ -362,6 +362,56 @@ dialog[data-closing] {
 .screen {
   padding: 0 3% 7vh;
 }
+.film-opening {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3svh, 42px);
+  padding: 3svh 5vw 4svh;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+.film-opening .video-frame {
+  width: min(100%, 99svh);
+}
+#project .film-opening video {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16/9;
+  border: none;
+  background: #070607;
+  object-fit: contain;
+}
+.film-opening.portrait .video-frame {
+  width: min(100%, 34svh);
+}
+#project .film-opening.portrait video {
+  aspect-ratio: 9/16;
+}
+.film-intro .notes {
+  margin: 0 auto;
+}
+.film-intro .eyebrow {
+  margin-bottom: 0.6em;
+}
+.next-study {
+  margin-top: 1em;
+  min-height: 44px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--accent);
+}
+@media (min-width: 800px) {
+  .film-opening.portrait {
+    grid-template-columns: min(38vw, 40svh) min(39vw, 490px);
+    gap: 6vw;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+  }
+  .film-opening.portrait .video-frame {
+    width: 100%;
+  }
+}
 .screen > .video-frame {
   max-width: min(100%, 112svh);
   margin: auto;

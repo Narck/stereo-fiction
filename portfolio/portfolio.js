@@ -54,6 +54,7 @@ const catalogue = document.querySelector('.catalogue')
 const project = document.querySelector('#project')
 const player = document.querySelector('#player')
 const stage = player.querySelector('.screen')
+const storyView = new URLSearchParams(location.search).get('view') === 'story'
 function pause(except) {
   stage.querySelectorAll('video,audio').forEach((el) => {
     if (el !== except) el.pause()
@@ -80,7 +81,7 @@ function cover(film) {
 
 function behindScenes(film, chapter, variation) {
   stopTrailer()
-  openProject(film, play, chapter)
+  openProject(film, play, chapter ?? 'first', storyView ? mountFilm : null)
   syncSample()
   if (!variation) return
   const section = project.querySelector('.part-' + chapter)
@@ -150,17 +151,27 @@ function breakdown(parent, chapters) {
   buttons[0].click()
 }
 
-function play(film) {
-  stopTrailer()
-  const item = production[film.file]
-  const portrait = item?.design === 'meadow'
-  stage.classList.toggle('portrait', portrait)
-  const video = add(stage, 'video')
+function mountFilm(parent, film) {
+  const portrait = production[film.file]?.design === 'meadow'
+  parent.classList.toggle('portrait', portrait)
+  const video = add(parent, 'video')
   videoControls(video)(
     root + film.file,
     portrait ? media('portrait.jpg') : cover(film),
     film.title,
   )
+  return video
+}
+
+function play(film) {
+  stopTrailer()
+  const item = production[film.file]
+  if (storyView && item?.chapters.length) {
+    openProject(film, play, undefined, mountFilm)
+    syncSample()
+    return
+  }
+  const video = mountFilm(stage, film)
   const details = add(stage, 'div', 'film-details')
   add(details, 'h2', '', film.title).id = 'film-title'
   add(details, 'p', 'summary', film.description)
