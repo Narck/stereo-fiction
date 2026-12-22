@@ -6,6 +6,7 @@ import './layouts.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projector } from './projector.js'
+import { setupScrollbar } from './scrollbar.js'
 import { dialogMotion } from './dialog-motion.js'
 import logo from './logo.svg?raw'
 import films from './films.json'
@@ -382,15 +383,11 @@ ScrollTrigger.create({
   onUpdate: locate,
   onRefresh: locate,
 })
-gsap.fromTo(
-  '#reading',
-  { scaleX: 0 },
-  {
-    scaleX: 1,
-    ease: 'none',
-    scrollTrigger: { start: 0, end: 'max', scrub: true },
-  },
-)
+setupScrollbar($('#reading'), [
+  ...chapters.map(({ cover }) => cover),
+  bio,
+  contact,
+])
 document.fonts.ready.then(() => ScrollTrigger.refresh())
 async function behindScenes(film, chapter) {
   if (!film) return
@@ -434,9 +431,9 @@ const frames = thumbs.slice(1, 5).map((button) => {
   return frame
 })
 function intro() {
-  window.scrollTo({ top: 0, behavior: 'instant' })
   document.documentElement.classList.add('opening')
   $('main').inert = true
+  window.scrollTo({ top: 0, behavior: 'instant' })
   $('#intro').hidden = false
   opening = gsap
     .timeline({

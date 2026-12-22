@@ -17,7 +17,6 @@ h2,
 p {
   margin: 0;
 }
-html.opening,
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -79,7 +78,7 @@ nav,
 header {
   position: fixed;
   left: var(--edge);
-  right: var(--edge);
+  right: calc(var(--edge) + var(--gutter));
   justify-content: space-between;
   z-index: 2;
 }

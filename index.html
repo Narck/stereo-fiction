@@ -1,9 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="opening">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b0b" />
+    <style>
+      /* Reserve the film edge before the first paint, including during replay. */
+      html {
+        --gutter: 16px;
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      html.opening {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      html.opening body {
+        touch-action: none;
+      }
+      body {
+        margin: 0;
+        padding-right: var(--gutter);
+      }
+      @media (max-width: 800px) {
+        html {
+          --gutter: 8px;
+        }
+      }
+    </style>
     <meta
       name="description"
       content="Films, music and character design by Jeff, creative director and music producer in North Carolina."
@@ -25,8 +51,20 @@
       <div id="progress"></div>
       <button id="skip">Skip intro ↗</button>
     </div>
-    <main inert class="landing">
-      <div id="reading" aria-hidden="true"></div>
+    <main id="portfolio" inert class="landing">
+      <div
+        id="reading"
+        role="scrollbar"
+        aria-label="Portfolio position"
+        aria-controls="portfolio"
+        aria-orientation="vertical"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        tabindex="0"
+      >
+        <div class="rail-track"><div class="rail-thumb"></div></div>
+      </div>
       <header>
         <button id="home" aria-label="Stereo Fiction home">
           <img src="/logo.svg" alt="Stereo Fiction" />
