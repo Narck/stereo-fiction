@@ -8,7 +8,7 @@ at the site root on a static host that serves MP4 byte ranges for seeking.
 
 Add the poster and video to `public/` and duplicate an entry in `films.json`.
 Use filenames relative to that directory. The array sets the screening order.
-The first entry opens after the intro. An optional `thumbnail` lets the strip
+The first entry follows the studio hero. An optional `thumbnail` lets the strip
 show a different frame from the full-screen poster.
 
 The gallery displays the part of `type` before the middle dot. The player
@@ -20,9 +20,12 @@ and `fiction` when revising the artwork. The intro animates them independently.
 
 ## Film strips and production chapters
 
-The opening canvas reads the six thumbnails already used by the gallery.
-The first scroll enters the programme. A second scroll opens the current
-film’s three-frame spread. Left and right arrows skip directly between films.
+The hero canvas reuses the thumbnails from the film index below Studio.
+The covers and production spreads sit in document order. ScrollTrigger maps
+each section's passage through the viewport to its own timeline. Keep
+`scrub: true` so reversing a gesture retraces the same motion without delay.
+The canvas reads its position from the hero timeline, including on resize.
+Left and right arrows jump between films. Vertical keys scroll the document.
 
 The optional `sequence` object in `films.json` supplies two lines of type,
 a paper color and three still names without the WebP extension. Place those
@@ -34,6 +37,8 @@ For a new opening cover, update the matching preload in `index.html`.
 ## Before publishing
 
 - Check Skip intro, Escape and Replay intro from Studio.
-- Swipe through the films, then try the arrow keys and the thumbnail strip.
+- Stop between a cover and its spread. Return to the same scroll offset
+  from both directions and check that type and images line up.
+- Try the arrow keys and the thumbnail strip after Studio.
 - Play a portrait film and a landscape film. Close each and check that sound stops.
-- Enable reduced motion and reload. The first film should be available immediately.
+- Enable reduced motion and reload. All sections should remain readable without animation.

@@ -3,20 +3,21 @@ import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import './sequence.css'
 import { gsap } from 'gsap'
-import { Observer } from 'gsap/Observer'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { projector } from './projector.js'
 import logo from './logo.svg?raw'
 import films from './films.json'
 
-gsap.registerPlugin(Observer)
+gsap.registerPlugin(ScrollTrigger)
 const $ = (selector) => document.querySelector(selector)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const number = (n) => String(n).padStart(2, '0')
+
 const studio = films.length
 document.documentElement.style.setProperty('--films', studio)
 const player = $('dialog')
 const video = $('video')
-let index = 0
-let transition
+let index = -1
+
 let opening
 
 const thumbs = films.map((film, i) => {
@@ -30,51 +31,50 @@ const thumbs = films.map((film, i) => {
   $('#strip').append(button)
   return button
 })
-$('#total').textContent = number(studio)
 
-function screen(i) {
-  const layer = document.createElement('div')
-  layer.className = 'layer'
+// Keep the full programme in document order. Only fetch the stills as
+// their section approaches, regardless of which direction we arrive from.
+const near = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const img = entry.target
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset
+      img.src = img.dataset.src
+      near.unobserve(img)
+    }
+  },
+  { rootMargin: '70% 0px' },
+)
+
+function still(parent, file, srcset) {
   const img = new Image()
-  if (films[i]?.srcset) {
-    // Cover crops the sides on portrait screens. Match the preload to the
-    // width of the uncropped frame, including the shorter mobile backdrop.
-    img.sizes = document.querySelector('link[imagesizes]').imageSizes
-    img.srcset = films[i].srcset
+  img.alt = ''
+  img.decoding = 'async'
+  if (srcset) {
+    img.sizes = $('link[imagesizes]').imageSizes
+    img.dataset.srcset = srcset
     img.addEventListener('error', () => img.removeAttribute('srcset'), {
       once: true,
     })
   }
-  img.src = '/' + (films[i]?.image ?? films[0].thumbnail ?? films[0].image)
-  img.alt = ''
-  layer.append(img)
-  if (!reduce.matches) {
-    // Animate the photograph separately from its mask so the frame stays
-    // covered during a cut, even at the edge of the pointer range.
-    gsap.fromTo(
-      img,
-      { scale: 1.04 },
-      { scale: 1.11, duration: 15, repeat: -1, yoyo: true, ease: 'sine.inOut' },
-    )
-  }
-  $('#screens').append(layer)
-  return layer
+  img.dataset.src = '/' + file
+  parent.append(img)
+  near.observe(img)
 }
 
-function label(i) {
-  const film = films[i]
-  $('main').classList.toggle('bio', !film)
-  $('#feature').hidden = !film
-  $('#studio').hidden = !!film
-  $('#work').ariaCurrent = String(!!film)
-  $('#about').ariaCurrent = String(!film)
-  thumbs.forEach((thumb, n) => (thumb.ariaCurrent = String(n === i)))
-  if (!film) return
-  $('#genre').textContent = film.type.split(' · ')[0]
-  $('#time').textContent = film.time
-  const heading = $('h1')
+const chapters = films.map((film, i) => {
+  const article = $('#film-template').content.firstElementChild.cloneNode(true)
+  const find = (s) => article.querySelector(s)
+  const cover = find('.cover')
+  const paper = find('.sequence')
+  cover.style.background = films[i - 1]?.sequence?.paper ?? '#080708'
+  still(find('.layer'), film.image, film.srcset)
+  find('.genre').textContent = film.type.split(' · ')[0]
+  find('.time').textContent = film.time
+  find('.spark path').setAttribute('pathLength', 1)
+  const heading = find('h1')
   heading.ariaLabel = film.title
-  heading.replaceChildren()
   for (const word of film.title.split(' ')) {
     const line = document.createElement('span')
     line.ariaHidden = 'true'
@@ -85,353 +85,45 @@ function label(i) {
     }
     heading.append(line)
   }
-  $('#current').textContent = number(i + 1)
-  $('.line').style.setProperty('--position', (i + 1) / studio)
-}
+  find('.watch').onclick = () => play(film)
+  find('.process-link').onclick = () => behindScenes(film)
+  const cut = film.sequence
+  if (cut) {
+    paper.style.background = cut.paper
+    paper.classList.toggle('long-caption', cut.accent.length > 12)
+    find('.back-cut span').textContent = film.title
+    find('.back-cut').onclick = () => go(i)
+    find('.read-cut').onclick = () => behindScenes(film)
+    find('.sequence-title span').textContent = cut.line
+    find('.sequence-title em').textContent = cut.accent
+    cut.frames.forEach((name, n) => {
+      const button = document.createElement('button')
+      button.ariaLabel = film.title + ' — production study ' + (n + 1)
+      still(button, name + '.webp')
+      button.onclick = () => behindScenes(film, cut.chapters[n])
+      find('.triptych').append(button)
+    })
+  } else paper.remove()
+  $('#programme').append(article)
+  return { article, cover, paper: cut ? paper : null }
+})
 
-import { projector } from './projector.js'
-const landing = $('#overture')
-const paper = $('#sequence')
-const runProjector = projector(
+const draw = projector(
   $('canvas'),
   thumbs.map((t) => t.firstChild),
-  reduce,
 )
-let atStart = true
-let onPaper = false
-let paperMotion
-let landingMotion
-const full = 'inset(0% 0% 0% 0%)'
-const shut = 'inset(0% 0% 100% 0%)'
-const motionToggle = $('#projector-toggle')
-let paused = false
-motionToggle.hidden = reduce.matches
-motionToggle.onclick = () => {
-  paused = !paused
-  runProjector(!paused)
-  motionToggle.ariaLabel = paused ? 'Play film strips' : 'Pause film strips'
-  motionToggle.textContent = paused ? '▶' : 'Ⅱ'
-}
-runProjector(true)
-
-function setType() {
-  gsap.fromTo(
-    'h1 b',
-    { yPercent: 115, rotate: 12 },
-    {
-      yPercent: 0,
-      rotate: 0,
-      duration: 0.64,
-      stagger: 0.027,
-      ease: 'power4.out',
-      overwrite: true,
-    },
-  )
-}
-
-function setLanding(show) {
-  if (show === atStart) return
-  transition?.progress(1)
-  landingMotion?.progress(1)
-  if (onPaper) closeSequence()
-  paperMotion?.progress(1)
-  atStart = show
-  landing.hidden = false
-  landing.inert = !show
-  runProjector(!paused)
-  $('main').classList.toggle('landing', show)
-  $('#feature').inert = $('#studio').inert = $('footer').inert = show
-  landingMotion = gsap
-    .timeline({
-      onComplete() {
-        landing.hidden = !show
-        runProjector(show && !paused)
-      },
-    })
-    .fromTo(
-      landing,
-      { clipPath: show ? shut : full },
-      { clipPath: show ? full : shut, duration: 1.13, ease: 'expo.inOut' },
-      0,
-    )
-    .fromTo(
-      '.manifesto > *',
-      { yPercent: show ? -100 : 0, opacity: show ? 0 : 1 },
-      {
-        yPercent: show ? 0 : -100,
-        opacity: show ? 1 : 0,
-        stagger: 0.06,
-        duration: 0.65,
-        ease: 'power3.inOut',
-      },
-      show ? 0.36 : 0,
-    )
-    .fromTo(
-      'canvas',
-      { scale: show ? 1.5 : 1 },
-      { scale: show ? 1 : 1.5, duration: 1.16, ease: 'expo.inOut' },
-      0,
-    )
-    .fromTo(
-      'footer',
-      { opacity: show ? 1 : 0, y: show ? 0 : 35 },
-      { opacity: show ? 0 : 1, y: show ? 35 : 0, duration: 0.45 },
-      show ? 0 : 0.65,
-    )
-  if (!show) {
-    landingMotion.fromTo(
-      active,
-      { scale: 1.25 },
-      { scale: 1, duration: 1.4, ease: 'power3.out' },
-      0.16,
-    )
-    if (!reduce.matches && index !== studio)
-      landingMotion.call(setType, [], 0.51)
-  }
-  if (reduce.matches) landingMotion.progress(1)
-}
-
-function openSequence() {
-  const film = films[index],
-    cut = film?.sequence
-  if (!cut) return step(1)
-  paperMotion?.progress(1)
-  onPaper = true
-  paper.hidden = false
-  paper.inert = false
-  $('#feature').inert = true
-  paper.style.background = cut.paper
-  $('.back-cut span').textContent = film.title
-  $('#sequence-title span').textContent = cut.line
-  $('#sequence-title em').textContent = cut.accent
-  paper.classList.toggle('long-caption', cut.accent.length > 12)
-  const grid = $('.triptych')
-  grid.replaceChildren()
-  cut.frames.forEach((name, i) => {
-    const button = document.createElement('button')
-    button.ariaLabel = 'Open ' + film.title + ' production study ' + (i + 1)
-    const img = new Image()
-    img.alt = ''
-    img.src = '/' + name + '.webp'
-    button.append(img)
-    button.onclick = () => behindScenes(film, cut.chapters[i])
-    grid.append(button)
+const hero = $('#overture')
+const bio = $('#studio')
+function go(i) {
+  const target = i < 0 ? hero : i === studio ? bio : chapters[i].cover
+  target.scrollIntoView({
+    block: 'start',
+    behavior: reduce.matches ? 'instant' : 'smooth',
   })
-  paperMotion = gsap
-    .timeline()
-    .fromTo(
-      paper,
-      { clipPath: 'inset(100% 0% 0% 0%)' },
-      { clipPath: full, duration: 1, ease: 'expo.inOut' },
-      0,
-    )
-    .to(
-      '#feature',
-      { yPercent: -45, opacity: 0, duration: 0.58, ease: 'power3.in' },
-      0,
-    )
-    .to(active, { scale: 1.22, duration: 1, ease: 'power3.inOut' }, 0)
-    .call(() => $('main').classList.add('printed'), [], 0.52)
-    .fromTo(
-      '#sequence-title > *',
-      { yPercent: 115, rotate: 5, opacity: 0 },
-      {
-        yPercent: 0,
-        rotate: 0,
-        opacity: 1,
-        stagger: 0.13,
-        duration: 0.8,
-        ease: 'expo.out',
-      },
-      0.55,
-    )
-    .fromTo(
-      grid.children,
-      { yPercent: (i) => (i === 1 ? 100 : 180), rotate: (i) => (i - 1) * 14 },
-      {
-        yPercent: 0,
-        rotate: 0,
-        duration: 1,
-        stagger: { each: 0.12, from: 'center' },
-        ease: 'power4.out',
-      },
-      0.4,
-    )
-    .fromTo(
-      '.triptych img',
-      { scale: 1.45 },
-      { scale: 1, duration: 1.4, ease: 'power3.out' },
-      0.48,
-    )
-  if (reduce.matches) paperMotion.progress(1)
 }
-
-function leaveSequence(direction) {
-  paperMotion?.progress(1)
-  onPaper = false
-  paper.inert = true
-  $('#feature').inert = false
-  $('main').classList.remove('printed')
-  gsap.set('#feature', { yPercent: 0, opacity: 1 })
-  gsap.set(active, { scale: 1 })
-  paperMotion = gsap
-    .timeline({ onComplete: () => (paper.hidden = true) })
-    .to(
-      '#sequence-title > *',
-      { yPercent: -90 * direction, opacity: 0, duration: 0.38, stagger: 0.07 },
-      0,
-    )
-    .to(
-      '.triptych button',
-      {
-        yPercent: -35 * direction,
-        duration: 0.75,
-        stagger: 0.07,
-        ease: 'power2.inOut',
-      },
-      0,
-    )
-    .to(
-      paper,
-      {
-        clipPath: direction > 0 ? shut : 'inset(100% 0% 0% 0%)',
-        duration: 0.95,
-        ease: 'expo.inOut',
-      },
-      0,
-    )
-  if (reduce.matches) paperMotion.progress(1)
-}
-function closeSequence() {
-  leaveSequence(-1)
-  if (!reduce.matches) setType()
-}
-function travel(direction) {
-  if (atStart) return go(0)
-  landingMotion?.progress(1)
-  transition?.progress(1)
-  if (onPaper) return direction > 0 ? step(1) : closeSequence()
-  if (direction > 0 && index < studio) return openSequence()
-  if (direction < 0 && index === 0) return setLanding(true)
-  step(direction)
-}
-$('.back-cut').onclick = closeSequence
-$('.read-cut').onclick = () => behindScenes(films[index])
-$('#enter').onclick = () => go(0)
-$('footer').inert = true
-$('#studio').inert = true
-
-let active = screen(0)
-label(0)
-const caption = () => (index === studio ? $('#studio') : $('#feature'))
-
-// Finish a pending cut before accepting a direct jump from the filmstrip.
-// This keeps exactly one outgoing frame, even when several thumbnails are tapped.
-function go(i, direction = Math.sign(i - index)) {
-  if ($('main').inert || document.querySelector('dialog[open]')) return
-  if (atStart) setLanding(false)
-  if (onPaper && i === index) return closeSequence()
-  if (i === index) return
-  transition?.progress(1)
-  if (onPaper) leaveSequence(direction)
-  const old = active
-  const outgoing = caption()
-  active = screen(i)
-  index = i
-  const incoming = caption()
-  transition = gsap
-    .timeline({
-      onComplete: () => {
-        gsap.killTweensOf(old.firstChild)
-        old.remove()
-      },
-    })
-    .to(outgoing, { opacity: 0, y: -30 * direction, duration: 0.22 }, 0)
-    .fromTo(
-      active,
-      { clipPath: direction > 0 ? 'inset(100% 0 0)' : 'inset(0 0 100%)' },
-      { clipPath: 'inset(0% 0 0%)', duration: 0.9, ease: 'expo.inOut' },
-      0,
-    )
-    .from(
-      active,
-      {
-        scale: 1.23,
-        yPercent: direction * -9,
-        duration: 1.1,
-        ease: 'power3.out',
-      },
-      0,
-    )
-    .to(
-      old,
-      { yPercent: -18 * direction, duration: 0.9, ease: 'expo.inOut' },
-      0,
-    )
-    .call(
-      () => {
-        label(i)
-        if (i !== studio && !reduce.matches) setType()
-      },
-      [],
-      0.34,
-    )
-    .fromTo(
-      incoming,
-      { opacity: 0, y: 45 * direction },
-      { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
-      0.42,
-    )
-  if (i !== studio)
-    transition.fromTo(
-      '.spark path',
-      { strokeDashoffset: 1 },
-      { strokeDashoffset: 0, duration: 0.45 },
-      0.65,
-    )
-  if (reduce.matches) transition.progress(1)
-}
-
-function step(direction) {
-  if (atStart) return go(0)
-  go(gsap.utils.wrap(0, studio + 1, index + direction), direction)
-}
-$('#home').onclick = () => setLanding(true)
-$('#work').onclick = () => go(0)
+$('#home').onclick = () => go(-1)
+$('#enter').onclick = $('#work').onclick = () => go(0)
 $('#about').onclick = () => go(studio)
-$('#prev').onclick = () => step(-1)
-$('#next').onclick = () => step(1)
-$('#explore').onclick = () => travel(1)
-
-// Trackpads emit a long tail of wheel events. Rearm only after the gesture
-// settles, so one flick never skips the next film.
-let armed = true
-function flick(direction) {
-  if (
-    !armed ||
-    transition?.isActive() ||
-    document.querySelector('dialog[open]')
-  )
-    return
-  armed = false
-  travel(direction)
-}
-Observer.create({
-  target: $('main'),
-  type: 'wheel,touch',
-  tolerance: 24,
-  lockAxis: true,
-  ignoreCheck: (event) =>
-    event.target.closest?.('#studio') &&
-    $('#studio').scrollHeight > $('#studio').clientHeight,
-  wheelSpeed: -1,
-  onUp: () => flick(1),
-  onDown: () => flick(-1),
-  onLeft: () => flick(1),
-  onRight: () => flick(-1),
-  onStopDelay: 0.18,
-  onStop: () => (armed = true),
-})
 window.addEventListener('keydown', (e) => {
   if (
     document.querySelector('dialog[open]') ||
@@ -444,22 +136,158 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') opening.progress(1)
     return
   }
-  if (['ArrowDown', 'PageDown'].includes(e.key)) travel(1)
-  if (['ArrowUp', 'PageUp'].includes(e.key)) travel(-1)
-  if (e.key === 'ArrowRight') step(1)
-  if (e.key === 'ArrowLeft') step(-1)
-  if (e.key === 'Escape' && onPaper) closeSequence()
-  if (e.key === 'Home') setLanding(true)
-  if (e.key === 'End') go(studio)
+  if (e.key === 'ArrowRight') go(Math.min(studio, index + 1))
+  if (e.key === 'ArrowLeft') go(Math.max(-1, index - 1))
 })
 
+// Native scroll distance is the only playhead. Timelines share the same
+// viewport, so an outgoing caption and the next photograph move together.
+const track = (trigger, start = 'top bottom', end = 'bottom top') =>
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger, start, end, scrub: true },
+  })
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const reel = { position: 0 }
+  track(hero, 'top top')
+    .to(
+      reel,
+      { position: 1, duration: 1, onUpdate: () => draw(reel.position) },
+      0,
+    )
+    .to('canvas', { yPercent: 36, scale: 1.55, duration: 1 }, 0)
+    .to('.manifesto', { yPercent: 62, duration: 1 }, 0)
+    .to('.script', { xPercent: -48, rotate: -13, duration: 0.85 }, 0)
+    .to('.display', { xPercent: 36, letterSpacing: '.06em', duration: 0.9 }, 0)
+    .to('.manifesto', { opacity: 0, duration: 0.46 }, 0.32)
+    .to('#enter', { opacity: 0, duration: 0.19 }, 0)
+
+  chapters.forEach(({ cover, paper }, i) => {
+    const get = (s) => cover.querySelector(s)
+    const tl = track(cover)
+    tl.fromTo(
+      get('.layer'),
+      { clipPath: 'inset(0% ' + (i ? 16 : 0) + '% 0% ' + (i ? 16 : 0) + '%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.42 },
+      0,
+    )
+      .fromTo(
+        get('.layer img'),
+        { yPercent: -12, scale: 1.28 },
+        { yPercent: 0, scale: 1, duration: 0.52 },
+        0,
+      )
+      .to(
+        get('.layer img'),
+        { yPercent: 11, scale: 1.23, duration: 0.48 },
+        0.52,
+      )
+      .fromTo(
+        get('.feature'),
+        { yPercent: 18 },
+        { yPercent: -18, duration: 1 },
+        0,
+      )
+      .from(get('.meta'), { opacity: 0, y: 36, duration: 0.21 }, 0.08)
+      .from(
+        cover.querySelectorAll('h1 b'),
+        { yPercent: 115, rotate: 9, stagger: { amount: 0.12 }, duration: 0.22 },
+        0.09,
+      )
+      .from(get('.spark path'), { strokeDashoffset: 1, duration: 0.2 }, 0.24)
+      .from(get('.actions'), { y: 54, opacity: 0, duration: 0.18 }, 0.25)
+      .to(get('.feature'), { opacity: 0, duration: 0.23 }, 0.57)
+    if (!paper) return
+    const spread = track(paper)
+    const lines = paper.querySelectorAll('.sequence-title > *')
+    spread
+      .fromTo(
+        lines,
+        { opacity: 0, yPercent: 65, y: 0 },
+        { opacity: 1, yPercent: 0, y: 0, stagger: 0.06, duration: 0.21 },
+        0.06,
+      )
+      .fromTo(lines[0], { xPercent: -16 }, { xPercent: 16, duration: 1 }, 0)
+      .fromTo(lines[1], { xPercent: 18 }, { xPercent: -18, duration: 1 }, 0)
+    paper.querySelectorAll('.triptych button').forEach((frame, n) => {
+      const offset = [38, 16, 55][n]
+      spread
+        .fromTo(
+          frame,
+          { yPercent: offset },
+          { yPercent: -offset, duration: 1 },
+          0,
+        )
+        .fromTo(
+          frame.firstChild,
+          { scale: 1.32, yPercent: -10 },
+          { scale: 1.22, yPercent: 9, duration: 1 },
+          0,
+        )
+        .fromTo(
+          frame,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.25 },
+          0.03 + n * 0.045,
+        )
+    })
+  })
+  track(bio, 'top bottom', 'top top').from(
+    bio.children,
+    { opacity: 0, y: 70, stagger: 0.06, duration: 0.45 },
+    0,
+  )
+  return () => draw(0)
+})
+
+// Header contrast follows the material under the menu, independently of
+// which film is nearest the middle of the viewport.
+function locate() {
+  const center = innerHeight / 2
+  const menu = $('header').getBoundingClientRect().bottom
+  let current = -1,
+    printed = false
+  chapters.forEach(({ article, paper }, i) => {
+    if (article.getBoundingClientRect().top <= center) current = i
+    if (paper) {
+      const rect = paper.getBoundingClientRect()
+      if (rect.top <= menu && rect.bottom > menu) {
+        printed = true
+        $('main').style.setProperty('--stock', paper.style.backgroundColor)
+      }
+    }
+  })
+  if (bio.getBoundingClientRect().top <= center) current = studio
+  $('main').classList.toggle('printed', printed)
+  if (current === index) return
+  index = current
+  $('main').classList.toggle('landing', index < 0)
+  $('#work').ariaCurrent = String(index >= 0 && index < studio)
+  $('#about').ariaCurrent = String(index === studio)
+  thumbs.forEach((t, i) => (t.ariaCurrent = String(i === index)))
+}
+ScrollTrigger.create({
+  start: 0,
+  end: 'max',
+  onUpdate: locate,
+  onRefresh: locate,
+})
+gsap.fromTo(
+  '#reading',
+  { scaleX: 0 },
+  {
+    scaleX: 1,
+    ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: true },
+  },
+)
+document.fonts.ready.then(() => ScrollTrigger.refresh())
 async function behindScenes(film, chapter = 0) {
   if (!film) return
   const { openProject } = await import('./process.js')
   if (player.open) player.close()
   openProject(film, play, chapter)
 }
-$('.actions .process-link').onclick = () => behindScenes(films[index])
 
 function play(film) {
   const link = $('#player .process-link')
@@ -473,9 +301,6 @@ function play(film) {
   video.play().catch(() => video.focus())
   if (!reduce.matches)
     gsap.fromTo(player, { opacity: 0 }, { opacity: 1, duration: 0.3 })
-}
-$('.watch').onclick = () => {
-  if (films[index]) play(films[index])
 }
 $('.reel').onclick = () =>
   play({
@@ -492,22 +317,6 @@ player.onclose = () => {
 }
 
 $('#lockup').innerHTML = logo
-$('.spark path').setAttribute('pathLength', 1)
-window.addEventListener('pointermove', (event) => {
-  if (
-    event.pointerType !== 'mouse' ||
-    reduce.matches ||
-    document.querySelector('dialog[open]')
-  )
-    return
-  gsap.to(active.firstChild, {
-    xPercent: 1.8 * (0.5 - event.clientX / innerWidth),
-    yPercent: 1.8 * (0.5 - event.clientY / innerHeight),
-    duration: 0.95,
-    overwrite: 'auto',
-    ease: 'power2.out',
-  })
-})
 
 // The opening uses the same stills as the strip. No second video download
 // competes with the first film if the visitor skips straight to playback.
@@ -517,15 +326,15 @@ const frames = thumbs.slice(1, 5).map((button) => {
   return frame
 })
 function intro() {
-  setLanding(true)
-  landingMotion?.progress(1)
-  transition?.progress(1)
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  document.documentElement.classList.add('opening')
   $('main').inert = true
   $('#intro').hidden = false
   opening = gsap
     .timeline({
       onComplete() {
         $('#intro').hidden = true
+        document.documentElement.classList.remove('opening')
         $('main').inert = false
       },
     })
@@ -593,12 +402,6 @@ function intro() {
       { opacity: 0, y: 35 },
       { opacity: 1, y: 0, duration: 0.54, stagger: 0.07, ease: 'power3.out' },
       1.97,
-    )
-    .fromTo(
-      '.spark path',
-      { strokeDashoffset: 1 },
-      { strokeDashoffset: 0, duration: 0.4 },
-      2.28,
     )
   if (reduce.matches) opening.progress(1)
 }

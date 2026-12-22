@@ -26,7 +26,7 @@
       <button id="skip">Skip intro ↗</button>
     </div>
     <main inert class="landing">
-      <div id="screens" aria-hidden="true"></div>
+      <div id="reading" aria-hidden="true"></div>
       <header>
         <button id="home" aria-label="Stereo Fiction home">
           <img src="/logo.svg" alt="Stereo Fiction" />
@@ -49,32 +49,9 @@
           </div>
         </div>
         <button id="enter">Explore work <span>↓</span></button>
-        <button id="projector-toggle" aria-label="Pause film strips">Ⅱ</button>
       </section>
-      <section id="feature" inert>
-        <div aria-live="polite" aria-atomic="true">
-          <div class="meta">
-            <span id="genre"></span><b></b><span id="time"></span>
-          </div>
-          <div class="title">
-            <h1></h1>
-            <svg class="spark" viewBox="0 0 120 124" aria-hidden="true">
-              <path
-                d="M66 4 Q51 52 6 62 Q49 55 42 116 Q60 63 108 54 Q58 62 66 4Z M83 30 L99 11 M90 39 L116 32 M21 86 L6 105"
-              />
-            </svg>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="watch">
-            <span><i></i></span>Watch film
-          </button>
-          <button class="process-link" aria-haspopup="dialog">
-            Behind the scenes ↗
-          </button>
-        </div>
-      </section>
-      <section id="studio" tabindex="0" hidden>
+      <div id="programme"></div>
+      <section id="studio">
         <div class="meta">Independent creative studio</div>
         <h2>I'm Jeff.</h2>
         <p>
@@ -91,26 +68,43 @@
         <a href="mailto:hello@stereofiction.com">hello@stereofiction.com ↗</a>
         <button id="replay">Replay intro ↻</button>
       </section>
-      <section id="sequence" aria-labelledby="sequence-title" hidden>
-        <button class="back-cut">↑ &nbsp; <span></span></button>
-        <div class="triptych"></div>
-        <h2 id="sequence-title"><span></span><em></em></h2>
-        <button class="read-cut">Behind the scenes ↗</button>
-      </section>
-      <footer>
-        <div class="controls">
-          <button id="prev" aria-label="Previous project">←</button>
-          <button id="next" aria-label="Next project">→</button>
-          <div class="count">
-            <span id="current"></span><span class="line"></span
-            ><span id="total"></span>
+      <div id="strip" role="group" aria-label="Selected films"></div>
+      <template id="film-template"
+        ><article>
+          <div class="cover">
+            <div class="layer" aria-hidden="true"></div>
+            <section class="feature">
+              <div class="type-block">
+                <div class="meta">
+                  <span class="genre"></span><b></b><span class="time"></span>
+                </div>
+                <div class="title">
+                  <h1></h1>
+                  <svg class="spark" viewBox="0 0 120 124" aria-hidden="true">
+                    <path
+                      d="M66 4 Q51 52 6 62 Q49 55 42 116 Q60 63 108 54 Q58 62 66 4Z M83 30 L99 11 M90 39 L116 32 M21 86 L6 105"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="watch">
+                  <span><i></i></span>Watch film
+                </button>
+                <button class="process-link" aria-haspopup="dialog">
+                  Behind the scenes ↗
+                </button>
+              </div>
+            </section>
           </div>
-        </div>
-        <div id="strip" role="group" aria-label="Selected films"></div>
-        <button id="explore">
-          <span>Scroll to explore</span><strong>Swipe</strong><em>↓</em>
-        </button>
-      </footer>
+          <section class="sequence">
+            <button class="back-cut">↑ &nbsp; <span></span></button>
+            <div class="triptych"></div>
+            <h2 class="sequence-title"><span></span><em></em></h2>
+            <button class="read-cut">Behind the scenes ↗</button>
+          </section>
+        </article></template
+      >
     </main>
     <dialog id="player" aria-labelledby="film-title">
       <button id="close" aria-label="Close player">×</button>

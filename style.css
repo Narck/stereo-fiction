@@ -17,7 +17,8 @@ h2,
 p {
   margin: 0;
 }
-body {
+html.opening,
+html:has(dialog[open]) {
   overflow: hidden;
 }
 button,
@@ -43,17 +44,15 @@ button:hover {
 [hidden] {
   display: none !important;
 }
-main,
 #intro,
 .layer,
-#screens,
 .layer:after {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 main {
-  touch-action: pan-y pinch-zoom;
+  overflow: clip;
 }
 .layer img {
   width: 100%;
@@ -68,22 +67,17 @@ main {
     linear-gradient(#0604079c, transparent 23%, transparent 53%, #090609ec 100%);
 }
 header,
-footer,
-.controls,
-.count,
 nav,
 .reel,
 .watch,
 .meta,
 #strip,
-#explore,
 .details {
   display: flex;
   align-items: center;
 }
-header,
-footer {
-  position: absolute;
+header {
+  position: fixed;
   left: var(--edge);
   right: var(--edge);
   justify-content: space-between;
@@ -97,8 +91,7 @@ header {
   display: block;
   width: clamp(190px, 17vw, 310px);
 }
-nav,
-#strip {
+nav {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -127,8 +120,7 @@ nav [aria-current='true']:before {
   left: -15px;
   top: calc(50% - 3px);
 }
-.reel,
-.controls button {
+.reel {
   border: 1px solid #fff6e38c;
   border-radius: 40px;
 }
@@ -142,8 +134,7 @@ i {
   border-left: 10px solid currentColor;
   border-right: none;
 }
-#feature,
-#studio {
+.feature {
   position: absolute;
   top: 0;
   bottom: 2%;
@@ -152,7 +143,6 @@ i {
   left: calc(var(--edge) + 1vw);
 }
 .meta,
-#explore,
 #skip,
 #credit {
   text-transform: uppercase;
@@ -221,46 +211,14 @@ h1 {
 .watch:hover span {
   transform: scale(1.13);
 }
-footer {
-  bottom: 5%;
-}
-.controls {
-  gap: 10px;
-}
-.controls button {
-  width: clamp(43px, 3.55vw, 65px);
-  aspect-ratio: 1;
-  font: 400 25px Arial;
-}
-.controls button:hover,
 .reel:hover {
   background: var(--paper);
   color: #120a09;
 }
-.count {
-  margin-left: 1.2vw;
-  gap: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.line {
-  width: 5vw;
-  height: 1px;
-  background: #fff6e366;
-}
-.line:after {
-  content: '';
-  display: block;
-  background: var(--gold);
-  height: 2px;
-  transform-origin: left;
-  transform: scaleX(var(--position));
-  transition: transform 0.5s;
-}
-#total {
-  opacity: 0.68;
-}
 #strip {
   gap: 0.65vw;
+  justify-content: center;
+  padding: 0 var(--edge) 6vh;
 }
 #strip button {
   width: min(6vw, calc(41vw / var(--films) - 0.8vw));
@@ -286,33 +244,6 @@ footer {
 #strip button:hover {
   opacity: 1;
   translate: 0 -5px;
-}
-#explore {
-  gap: 14px;
-  font-size: 10px;
-}
-#explore em {
-  font: 24px Arial;
-  color: var(--gold);
-}
-#explore strong {
-  display: none;
-}
-.bio .layer:after {
-  background: #100808d9;
-}
-.bio .count {
-  display: none;
-}
-#studio {
-  width: min(600px, 80vw);
-  bottom: 0;
-  font-size: clamp(15px, 2.1vh, 21px);
-  line-height: 1.55;
-  font-weight: 500;
-  max-height: 62dvh;
-  overflow: auto;
-  touch-action: pan-y;
 }
 #studio h2 {
   margin: 3vh 0;
@@ -370,6 +301,7 @@ video {
   line-height: 1.6;
 }
 #intro {
+  position: fixed;
   z-index: 5;
   display: grid;
   place-items: center;
@@ -406,18 +338,8 @@ video {
   padding: 10px;
 }
 @media (max-width: 1000px) {
-  .line {
-    width: 3vw;
-  }
-  .count {
-    gap: 7px;
-  }
   #strip {
     gap: 1vw;
-  }
-  #explore {
-    font-size: 9px;
-    gap: 6px;
   }
 }
 @media (max-width: 800px) and (orientation: portrait) {
@@ -454,7 +376,7 @@ video {
       #090608f7 93%
     );
   }
-  #feature {
+  .feature {
     top: auto;
     bottom: 24%;
     margin-block: 0;
@@ -480,11 +402,6 @@ video {
   .watch i {
     border-width: 7px 0 7px 12px;
   }
-  footer {
-    bottom: 3.5%;
-    flex-wrap: wrap;
-    row-gap: 2.4vh;
-  }
   #strip {
     order: -1;
     position: static;
@@ -495,24 +412,6 @@ video {
   #strip button {
     width: min(13vw, calc(88vw / var(--films) - 1.6vw));
     max-height: 7vh;
-  }
-  .count {
-    margin-left: 10px;
-  }
-  .line {
-    width: 10vw;
-  }
-  #explore span {
-    display: none;
-  }
-  #explore strong {
-    display: block;
-  }
-  #studio {
-    top: max(18%, 110px);
-    max-height: calc(76% - max(18%, 110px));
-    margin-block: 0;
-    width: 88vw;
   }
   #studio h2 {
     margin: 2vh 0;
@@ -548,8 +447,7 @@ video {
   .meta {
     font-size: 9px;
   }
-  .watch span,
-  .controls button {
+  .watch span {
     width: 34px;
   }
   .watch {
@@ -557,10 +455,6 @@ video {
   }
   .watch i {
     border-width: 5px 0 5px 9px;
-  }
-  .count,
-  #explore span {
-    display: none;
   }
   #studio {
     font-size: 13px;

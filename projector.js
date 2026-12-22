@@ -1,8 +1,6 @@
-import { gsap } from 'gsap'
-
 // Build a single contact sheet from the images already decoded for the strip.
 // Each ribbon samples a moving window on this sheet, including the perforations.
-export function projector(canvas, images, reduce) {
+export function projector(canvas, images) {
   const ctx = canvas.getContext('2d', { alpha: false })
   const stock = document.createElement('canvas')
   const frame = 480
@@ -31,10 +29,7 @@ export function projector(canvas, images, reduce) {
 
   let w,
     h,
-    clock = 0,
-    previous = 0,
-    playing = false
-  const cursor = { x: 0, y: 0 }
+    clock = 0
   function ribbon(side) {
     const mobile = w < h
     const amplitude = h * (mobile ? 0.085 : 0.13)
@@ -52,7 +47,7 @@ export function projector(canvas, images, reduce) {
       const angle = u * 4.3 + phase
       const depth = 0.72 + 0.27 * Math.cos(angle + 0.8)
       const height = thickness * depth
-      const bend = amplitude * Math.sin(angle) + cursor.y * h * 0.035
+      const bend = amplitude * Math.sin(angle)
       const center = h * 0.5 + side * (h * 0.376 + bend)
       const slope = ((side * amplitude * 4.3) / w) * Math.cos(angle)
       const sample = (stride * stock.height) / height
@@ -70,7 +65,7 @@ export function projector(canvas, images, reduce) {
       )
       ctx.fillStyle = 'rgba(6,5,7,' + (0.82 - 0.59 * depth) + ')'
       ctx.fillRect(0, 0, stride + 0.5, height)
-      const light = Math.pow(Math.max(0, Math.cos(angle * 2.7 + cursor.x)), 12)
+      const light = Math.pow(Math.max(0, Math.cos(angle * 2.7)), 12)
       ctx.fillStyle = 'rgba(255,235,209,' + 0.24 * light + ')'
       ctx.fillRect(0, 0, stride + 0.3, height)
       ctx.fillStyle = 'rgba(255,244,225,' + (0.18 + light * 0.6) + ')'
@@ -93,31 +88,11 @@ export function projector(canvas, images, reduce) {
     h = canvas.height = Math.round(innerHeight * ratio)
     render()
   }
-  function tick(time) {
-    if (
-      time - previous < 1 / 30 ||
-      document.hidden ||
-      document.querySelector('dialog[open]')
-    )
-      return
-    clock += Math.min(0.06, time - previous)
-    previous = time
-    render()
-  }
-  window.addEventListener('pointermove', (e) => {
-    if (playing && !reduce.matches)
-      gsap.to(cursor, {
-        x: e.clientX / innerWidth - 0.5,
-        y: e.clientY / innerHeight - 0.5,
-        duration: 1,
-        overwrite: true,
-      })
-  })
+
   window.addEventListener('resize', resize)
   resize()
-  return (enabled) => {
-    playing = enabled
-    if (enabled && !reduce.matches) gsap.ticker.add(tick)
-    else gsap.ticker.remove(tick)
+  return (progress) => {
+    clock = 12 * progress
+    render()
   }
 }
