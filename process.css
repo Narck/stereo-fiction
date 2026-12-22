@@ -133,9 +133,27 @@
   padding-top: 12px;
 }
 .stills {
+  container-type: inline-size;
+  --frame-height: calc((50cqw - 1vw) * 9 / 16);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2vw;
+}
+.stills .print {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+}
+.stills .print img {
+  width: auto;
+  height: var(--frame-height);
+  max-width: 100%;
+  margin-inline: auto;
+  aspect-ratio: auto;
+}
+.stills .print span {
+  justify-content: center;
+  text-align: center;
 }
 .outline {
   margin: 24px auto 0;
@@ -205,6 +223,7 @@
     font-size: clamp(40px, 10vw, 76px);
   }
   .stills {
+    --frame-height: 56.25cqw;
     gap: 22px;
     grid-template-columns: 1fr;
   }

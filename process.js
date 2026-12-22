@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { dialogMotion } from './dialog-motion.js'
 import production from './production.json'
 import { add, grid, reduce } from './studies.js'
 import { designs } from './editions.js'
@@ -48,7 +49,13 @@ function bindMotion(section, design) {
   return tl
 }
 let motions = []
-find('.dismiss').onclick = () => project.close()
+const story = dialogMotion(
+  project,
+  { clipPath: 'inset(0 0 100%)' },
+  { clipPath: 'inset(0 0 0%)' },
+  pauseStudies,
+)
+find('.dismiss').onclick = story.close
 project.onclose = () => {
   pauseStudies()
   motions.forEach((t) => t?.kill())
@@ -103,7 +110,7 @@ export function openProject(film, play, chapter) {
     }
     add(section, 'p', 'notes', data.notes)
   }
-  project.showModal()
+  story.open()
   project.scrollTop = 0
   motions = order.map((key) => bindMotion(sections.get(key), design))
   let current = -1
@@ -140,15 +147,4 @@ export function openProject(film, play, chapter) {
   project.onscroll = update
   jump(chapter, true)
   update()
-  if (!reduce.matches)
-    gsap.fromTo(
-      project,
-      { clipPath: 'inset(0 0 100%)' },
-      {
-        clipPath: 'inset(0 0 0%)',
-        duration: 0.52,
-        ease: 'power3.inOut',
-        overwrite: true,
-      },
-    )
 }

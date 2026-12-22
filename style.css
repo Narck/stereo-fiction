@@ -260,6 +260,12 @@ h1 {
   margin-left: 2em;
   font-size: 13px;
 }
+dialog::backdrop {
+  background: transparent;
+}
+dialog[data-closing] {
+  pointer-events: none;
+}
 dialog {
   background: #090809;
   color: inherit;

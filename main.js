@@ -6,6 +6,7 @@ import './layouts.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projector } from './projector.js'
+import { dialogMotion } from './dialog-motion.js'
 import logo from './logo.svg?raw'
 import films from './films.json'
 
@@ -17,6 +18,12 @@ const studio = films.length
 document.documentElement.style.setProperty('--films', studio)
 const player = $('dialog')
 const video = $('video')
+const screening = dialogMotion(
+  player,
+  { clipPath: 'inset(50% 0 50%)', opacity: 0 },
+  { clipPath: 'inset(0% 0 0%)', opacity: 1 },
+  () => video.pause(),
+)
 let index = -1
 
 let opening
@@ -388,7 +395,7 @@ document.fonts.ready.then(() => ScrollTrigger.refresh())
 async function behindScenes(film, chapter) {
   if (!film) return
   const { openProject } = await import('./process.js')
-  if (player.open) player.close()
+  if (player.open) await screening.close()
   openProject(film, play, chapter)
 }
 
@@ -400,10 +407,8 @@ function play(film) {
   $('#credit').textContent = film.type
   $('.details p').textContent = film.description
   video.src = '/' + film.file
-  player.showModal()
+  screening.open()
   video.play().catch(() => video.focus())
-  if (!reduce.matches)
-    gsap.fromTo(player, { opacity: 0 }, { opacity: 1, duration: 0.3 })
 }
 $('.reel').onclick = () =>
   play({
@@ -412,7 +417,7 @@ $('.reel').onclick = () =>
     type: 'Stereo Fiction · 00:18',
     description: 'Selected performances from the studio.',
   })
-$('#close').onclick = () => player.close()
+$('#close').onclick = screening.close
 player.onclose = () => {
   video.pause()
   video.removeAttribute('src')

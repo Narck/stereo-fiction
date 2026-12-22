@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { dialogMotion } from './dialog-motion.js'
 
 export const media = (file) => '/process/' + file
 export const number = (n) => String(n + 1).padStart(2, '0')
@@ -26,13 +27,18 @@ export function picture(parent, item, style = '') {
   return img
 }
 const still = document.querySelector('#still')
-still.onclick = () => still.close()
+const viewer = dialogMotion(
+  still,
+  { scale: 0.9, opacity: 0 },
+  { scale: 1, opacity: 1 },
+)
+still.onclick = viewer.close
 export function enlarge(item) {
   still.querySelector('img').src = media(item.file)
   still.querySelector('img').alt = item.caption
   still.querySelector('#caption').textContent =
     item.caption + '   /   Click to close'
-  still.showModal()
+  viewer.open()
 }
 export function print(parent, item) {
   const button = add(parent, 'button', 'print')
