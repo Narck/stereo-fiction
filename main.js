@@ -2,6 +2,7 @@ import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import './sequence.css'
+import './layouts.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projector } from './projector.js'
@@ -38,10 +39,12 @@ const near = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
-      const img = entry.target
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset
-      img.src = img.dataset.src
-      near.unobserve(img)
+      const section = entry.target
+      for (const img of section.querySelectorAll('img[data-src]')) {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset
+        img.src = img.dataset.src
+      }
+      near.unobserve(section)
     }
   },
   { rootMargin: '70% 0px' },
@@ -60,7 +63,6 @@ function still(parent, file, srcset) {
   }
   img.dataset.src = '/' + file
   parent.append(img)
-  near.observe(img)
 }
 
 const chapters = films.map((film, i) => {
@@ -89,6 +91,7 @@ const chapters = films.map((film, i) => {
   find('.process-link').onclick = () => behindScenes(film)
   const cut = film.sequence
   if (cut) {
+    article.dataset.layout = cut.layout ?? 'stage'
     paper.style.background = cut.paper
     paper.classList.toggle('long-caption', cut.accent.length > 12)
     find('.back-cut span').textContent = film.title
@@ -100,11 +103,19 @@ const chapters = films.map((film, i) => {
       const button = document.createElement('button')
       button.ariaLabel = film.title + ' — production study ' + (n + 1)
       still(button, name + '.webp')
+      if (cut.captions?.[n]) {
+        const caption = document.createElement('span')
+        caption.textContent = '0' + (n + 1) + '  /  ' + cut.captions[n]
+        button.ariaLabel = cut.captions[n]
+        button.append(caption)
+      }
       button.onclick = () => behindScenes(film, cut.chapters[n])
       find('.triptych').append(button)
     })
-  } else paper.remove()
+  } else paper.parentElement.remove()
   $('#programme').append(article)
+  near.observe(cover)
+  if (cut) near.observe(paper)
   return { article, cover, paper: cut ? paper : null }
 })
 
@@ -114,16 +125,34 @@ const draw = projector(
 )
 const hero = $('#overture')
 const bio = $('#studio')
+const contact = $('#contact')
 function go(i) {
-  const target = i < 0 ? hero : i === studio ? bio : chapters[i].cover
+  const target =
+    i < 0 ? hero : i === studio ? bio : i > studio ? contact : chapters[i].cover
   target.scrollIntoView({
     block: 'start',
     behavior: reduce.matches ? 'instant' : 'smooth',
   })
 }
-$('#home').onclick = () => go(-1)
+$('#return').onclick = $('#home').onclick = () => go(-1)
 $('#enter').onclick = $('#work').onclick = () => go(0)
 $('#about').onclick = () => go(studio)
+$('#contact-link').onclick = () => go(studio + 1)
+$('#making').onclick = () => behindScenes(films[index] ?? films[0])
+$('#copy-email').onclick = async () => {
+  const link = $('#email')
+  try {
+    await navigator.clipboard.writeText(link.getAttribute('href').slice(7))
+    $('#copy-status').textContent = 'Email copied'
+  } catch {
+    const range = document.createRange()
+    range.setStart(link, 0)
+    range.setEndBefore(link.querySelector('span'))
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    $('#copy-status').textContent = 'Email selected. Use Copy to save it.'
+  }
+}
 window.addEventListener('keydown', (e) => {
   if (
     document.querySelector('dialog[open]') ||
@@ -136,7 +165,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') opening.progress(1)
     return
   }
-  if (e.key === 'ArrowRight') go(Math.min(studio, index + 1))
+  if (e.key === 'ArrowRight') go(Math.min(studio + 1, index + 1))
   if (e.key === 'ArrowLeft') go(Math.max(-1, index - 1))
 })
 
@@ -162,7 +191,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     .to('.manifesto', { opacity: 0, duration: 0.46 }, 0.32)
     .to('#enter', { opacity: 0, duration: 0.19 }, 0)
 
-  chapters.forEach(({ cover, paper }, i) => {
+  chapters.forEach(({ article, cover, paper }, i) => {
     const get = (s) => cover.querySelector(s)
     const tl = track(cover)
     tl.fromTo(
@@ -198,6 +227,60 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .from(get('.actions'), { y: 54, opacity: 0, duration: 0.18 }, 0.25)
       .to(get('.feature'), { opacity: 0, duration: 0.23 }, 0.57)
     if (!paper) return
+    if (article.dataset.layout === 'rail') {
+      // The sticky viewport and the strip share one travel distance. A pixel
+      // of vertical scroll moves the strip one pixel, including after resize.
+      const runway = paper.parentElement
+      const strip = paper.querySelector('.track')
+      const distance = () => runway.offsetHeight - paper.offsetHeight
+      const horizontal = gsap.to(strip, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: runway,
+          start: 'top top',
+          end: () => '+=' + distance(),
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      })
+      track(paper, 'top bottom', 'top top').from(
+        paper.querySelector('.sequence-title'),
+        { yPercent: 60, opacity: 0, duration: 1 },
+        0,
+      )
+      paper.querySelectorAll('.triptych button').forEach((frame) => {
+        // Keep the entire title card legible as its caption enters the viewport.
+        if (frame.querySelector('span'))
+          gsap.fromTo(
+            frame.querySelector('span'),
+            { x: 36, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: frame,
+                containerAnimation: horizontal,
+                start: 'left right',
+                end: 'center 78%',
+                scrub: true,
+              },
+            },
+          )
+        frame.onfocus = () => {
+          if (!frame.matches(':focus-visible') || reduce.matches) return
+          const center =
+            frame.offsetLeft + frame.offsetWidth / 2 - innerWidth / 2
+          window.scrollTo(
+            0,
+            horizontal.scrollTrigger.start +
+              Math.min(distance(), Math.max(0, center)),
+          )
+        }
+      })
+      return
+    }
     const spread = track(paper)
     const lines = paper.querySelectorAll('.sequence-title > *')
     spread
@@ -210,7 +293,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .fromTo(lines[0], { xPercent: -16 }, { xPercent: 16, duration: 1 }, 0)
       .fromTo(lines[1], { xPercent: 18 }, { xPercent: -18, duration: 1 }, 0)
     paper.querySelectorAll('.triptych button').forEach((frame, n) => {
-      const offset = [38, 16, 55][n]
+      const offset = [28, 14, 33][n]
       spread
         .fromTo(
           frame,
@@ -237,6 +320,18 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     { opacity: 0, y: 70, stagger: 0.06, duration: 0.45 },
     0,
   )
+  track(contact, 'top bottom', 'top top')
+    .from(
+      '.invitation h2',
+      { rotate: -10, y: 95, opacity: 0, duration: 0.72 },
+      0,
+    )
+    .from(
+      '#email',
+      { scale: 0.65, yPercent: 80, opacity: 0, duration: 0.64 },
+      0.16,
+    )
+    .from('#copy-email', { opacity: 0, y: 24, duration: 0.32 }, 0.48)
   return () => draw(0)
 })
 
@@ -258,12 +353,20 @@ function locate() {
     }
   })
   if (bio.getBoundingClientRect().top <= center) current = studio
+  const top = contact.getBoundingClientRect().top
+  $('main').classList.toggle('ending', top <= menu)
+  if (top <= center) current = studio + 1
+  if (top <= menu) {
+    printed = true
+    $('main').style.setProperty('--stock', '#ffc20b')
+  }
   $('main').classList.toggle('printed', printed)
   if (current === index) return
   index = current
   $('main').classList.toggle('landing', index < 0)
   $('#work').ariaCurrent = String(index >= 0 && index < studio)
   $('#about').ariaCurrent = String(index === studio)
+  $('#contact-link').ariaCurrent = String(index === studio + 1)
   thumbs.forEach((t, i) => (t.ariaCurrent = String(i === index)))
 }
 ScrollTrigger.create({

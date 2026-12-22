@@ -1,0 +1,500 @@
+/* Each composition keeps the same reading order. Place the photographs
+   independently so a change of crop doesn't move the chapter controls. */
+.track {
+  position: absolute;
+  inset: 0;
+}
+.sequence .triptych {
+  inset: 0;
+  display: block;
+}
+.sequence .triptych button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  rotate: var(--angle, 0deg);
+}
+.triptych button:first-child {
+  --x: -3%;
+  --y: 33%;
+  --w: 30%;
+  --h: 39%;
+}
+.triptych button:nth-child(2) {
+  --x: 30%;
+  --y: 45%;
+  --w: 40%;
+  --h: 32%;
+}
+.triptych button:last-child {
+  --x: 74%;
+  --y: 27%;
+  --w: 28%;
+  --h: 35%;
+}
+[data-layout='scale'] .triptych button:first-child {
+  --x: 6%;
+  --y: 32%;
+  --w: 20%;
+  --h: 30%;
+  --angle: -5deg;
+}
+[data-layout='scale'] .triptych button:nth-child(2) {
+  --x: 17%;
+  --y: 48%;
+  --w: 47%;
+  --h: 33%;
+  --angle: 1deg;
+}
+[data-layout='scale'] .triptych button:last-child {
+  --x: 66%;
+  --y: 41%;
+  --w: 37%;
+  --h: 28%;
+}
+[data-layout='map'] .triptych button:first-child {
+  --x: -2%;
+  --y: 39%;
+  --w: 35%;
+  --h: 32%;
+  --angle: 3deg;
+}
+[data-layout='map'] .triptych button:nth-child(2) {
+  --x: 61%;
+  --y: 44%;
+  --w: 39%;
+  --h: 35%;
+  --angle: -2deg;
+}
+[data-layout='map'] .triptych button:last-child {
+  --x: 30%;
+  --y: 53%;
+  --w: 34%;
+  --h: 23%;
+  --angle: -4deg;
+}
+[data-layout='album'] .triptych button:first-child {
+  --x: 5%;
+  --y: 40%;
+  --w: 31%;
+  --h: 29%;
+  --angle: -8deg;
+}
+[data-layout='album'] .triptych button:nth-child(2) {
+  --x: 30%;
+  --y: 45%;
+  --w: 40%;
+  --h: 32%;
+  --angle: 2deg;
+  z-index: 1;
+}
+[data-layout='album'] .triptych button:last-child {
+  --x: 69%;
+  --y: 34%;
+  --w: 29%;
+  --h: 34%;
+  --angle: 7deg;
+}
+.triptych button:focus-visible {
+  z-index: 3;
+  outline: 3px solid #131111;
+}
+.triptych button:after {
+  content: '↗';
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #120d0ac9;
+  color: white;
+  font: 18px/34px Arial;
+  width: 34px;
+  border-radius: 50%;
+}
+.triptych button:hover:after {
+  background: #ffc20b;
+  color: black;
+}
+@media (min-width: 1000px) {
+  [data-layout='rail'] .feature {
+    left: auto;
+    right: 6vw;
+  }
+  [data-layout='rail'] .layer:after {
+    background:
+      linear-gradient(270deg, #080508a8, transparent 58%),
+      linear-gradient(#08050888, transparent 25%, #08050866);
+  }
+  [data-layout='rail'] .spark {
+    left: -30%;
+    right: auto;
+  }
+  [data-layout='album'] .feature {
+    top: 18%;
+  }
+  [data-layout='map'] .feature {
+    bottom: 13%;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .sequence .triptych button:first-child {
+    --x: -7%;
+    --y: 37%;
+    --w: 52%;
+    --h: 21%;
+  }
+  .sequence .triptych button:nth-child(2) {
+    --x: 30%;
+    --y: 48%;
+    --w: 70%;
+    --h: 27%;
+  }
+  .sequence .triptych button:last-child {
+    --x: 4%;
+    --y: 61%;
+    --w: 41%;
+    --h: 16%;
+  }
+  [data-layout='map'] .sequence .triptych button:first-child {
+    --x: 3%;
+    --y: 40%;
+    --w: 64%;
+    --h: 21%;
+  }
+  [data-layout='map'] .sequence .triptych button:nth-child(2) {
+    --x: 52%;
+    --y: 48%;
+    --w: 50%;
+    --h: 26%;
+  }
+  [data-layout='map'] .sequence .triptych button:last-child {
+    --x: 2%;
+    --y: 62%;
+    --w: 55%;
+  }
+  [data-layout='album'] .sequence .triptych button:nth-child(2) {
+    --x: 18%;
+    --w: 68%;
+    --h: 23%;
+  }
+  [data-layout='album'] .sequence .triptych button:last-child {
+    --x: 60%;
+    --y: 65%;
+  }
+  .triptych button:after {
+    font: 14px/26px Arial;
+    width: 26px;
+    bottom: 6px;
+    right: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-layout='rail'] .runway {
+    --travel: 100vw;
+    height: calc(100svh + var(--travel));
+  }
+  .runway .sequence {
+    isolation: isolate;
+  }
+  [data-layout='rail'] .sequence {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  [data-layout='rail'] .track {
+    width: calc(100% + var(--travel));
+  }
+  [data-layout='rail'] .sequence-title {
+    width: 48vw;
+    top: 39%;
+  }
+  [data-layout='rail'] .sequence .triptych button:first-child {
+    --x: 48vw;
+    --y: 24%;
+    --w: 44vw;
+    --h: 47%;
+  }
+  [data-layout='rail'] .sequence .triptych button:nth-child(2) {
+    --x: 103vw;
+    --y: 37%;
+    --w: 41vw;
+    --h: 39%;
+  }
+  [data-layout='rail'] .sequence .triptych button:last-child {
+    --x: 148vw;
+    --y: 19%;
+    --w: 47vw;
+    --h: 45%;
+  }
+  [data-layout='rail']:nth-child(odd) .triptych button:first-child {
+    --y: 32%;
+    --h: 38%;
+  }
+  [data-layout='rail']:nth-child(odd) .triptych button:nth-child(2) {
+    --y: 21%;
+    --h: 44%;
+  }
+  [data-layout='rail']:nth-child(odd) .triptych button:last-child {
+    --y: 35%;
+    --h: 40%;
+  }
+  @media (max-width: 800px) and (orientation: portrait) {
+    [data-layout='rail'] .runway {
+      --travel: 240vw;
+    }
+    [data-layout='rail'] .sequence-title {
+      width: 85vw;
+      top: 42%;
+    }
+    [data-layout='rail'] .sequence .triptych button:first-child {
+      --x: 83vw;
+      --y: 28%;
+      --w: 78vw;
+      --h: 39%;
+    }
+    [data-layout='rail'] .sequence .triptych button:nth-child(2) {
+      --x: 168vw;
+      --y: 43%;
+      --w: 80vw;
+      --h: 30%;
+    }
+    [data-layout='rail'] .sequence .triptych button:last-child {
+      --x: 255vw;
+      --y: 29%;
+      --w: 78vw;
+      --h: 36%;
+    }
+  }
+}
+.actions .process-link,
+.sequence .read-cut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 1.5em;
+  border: 1px solid currentColor;
+  border-radius: 60px;
+  font:
+    800 clamp(14px, 1.18vw, 22px)/1.1 'Manrope Variable',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.actions .process-link {
+  color: var(--gold);
+  background: #090809a3;
+}
+.actions .process-link:hover {
+  color: #120d0a;
+  background: var(--gold);
+}
+.sequence .read-cut {
+  bottom: 9%;
+  background: #151112;
+  color: var(--paper);
+}
+.sequence .read-cut:hover {
+  color: #151112;
+  background: #ffc20b;
+}
+#making {
+  font-weight: 800;
+}
+nav {
+  white-space: nowrap;
+  gap: clamp(20px, 2.4vw, 48px);
+}
+@media (max-width: 1050px) {
+  nav {
+    left: 52%;
+    font-size: 13px;
+  }
+  .actions .process-link {
+    font-size: 13px;
+    padding: 13px 15px;
+  }
+}
+@media (max-width: 800px) {
+  nav {
+    font-size: clamp(10px, 3vw, 13px);
+    left: 0;
+    gap: 0;
+    justify-content: space-between;
+    width: 100%;
+    top: calc(100% + 6px);
+    transform: none;
+  }
+  nav [aria-current='true']:before {
+    left: 0;
+    top: auto;
+    bottom: 3px;
+    height: 2px;
+    width: 100%;
+  }
+  .sequence .read-cut {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .actions .process-link {
+    font-size: 11px;
+    padding: 12px 9px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .sequence .read-cut {
+    font-size: 12px;
+    padding: 10px 20px;
+    bottom: 5%;
+  }
+  nav {
+    top: 0;
+    left: 51%;
+    transform: translateX(-50%);
+    width: auto;
+    gap: 14px;
+    font-size: 10px;
+  }
+  .actions .process-link {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+}
+#contact {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #ffc20b;
+  color: #100d0b;
+  text-align: center;
+  padding: 18svh 3vw 13svh;
+}
+.invitation h2 {
+  font:
+    400 min(8vw, 13svh)/1.1 'Pinyon Script',
+    cursive;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#email {
+  display: block;
+  font:
+    400 8.75vw/1.26 Anton,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 4vh auto;
+  white-space: nowrap;
+}
+#email span {
+  display: inline-block;
+  font: 400 0.9em Arial;
+  margin-left: 0.14em;
+  transition: transform 0.35s;
+}
+#email:hover span {
+  transform: translate(6%, -10%);
+}
+#contact :is(a, button):hover {
+  color: #502506;
+}
+#contact :focus-visible {
+  outline-color: #151112;
+}
+#copy-email {
+  font-size: 15px;
+  border: 1px solid;
+  padding: 13px 26px;
+  border-radius: 60px;
+}
+#copy-status {
+  min-height: 32px;
+  padding: 10px;
+}
+.signoff {
+  position: absolute;
+  bottom: 5%;
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.signoff img {
+  width: clamp(135px, 17vw, 310px);
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  #email {
+    font-size: 11.5vw;
+    white-space: normal;
+    width: 94vw;
+    overflow-wrap: normal;
+    line-height: 1.28;
+  }
+  #email span {
+    display: none;
+  }
+  .invitation h2 {
+    font-size: 15vw;
+  }
+  .signoff {
+    font-size: 12px;
+  }
+}
+.signoff img,
+.ending #home img {
+  filter: brightness(0);
+}
+.triptych button span {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-layout='rail'] .sequence {
+    overflow: clip;
+  }
+  [data-layout='rail'] .sequence .triptych button {
+    overflow: visible;
+    height: auto;
+    aspect-ratio: 16/9;
+    top: calc(var(--y) + var(--h) / 2);
+    translate: 0 -50%;
+  }
+  [data-layout='rail'] .triptych button span {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 10px 0;
+    font-size: clamp(12px, 1vw, 18px);
+    font-weight: 800;
+  }
+  [data-layout='rail'] .triptych img {
+    object-fit: contain;
+  }
+  [data-layout='rail'] .triptych button:hover img {
+    scale: 1;
+  }
+  [data-layout='rail'] .sequence-title em {
+    margin-top: -0.04em;
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  [data-layout='rail'] .sequence .triptych button {
+    max-width: 76svh;
+  }
+  [data-layout='rail'] .sequence .read-cut {
+    bottom: 3%;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) and (max-height: 650px) {
+  .back-cut {
+    top: 20%;
+  }
+  .sequence-title {
+    top: 26%;
+  }
+  .sequence .read-cut {
+    bottom: 7%;
+  }
+}

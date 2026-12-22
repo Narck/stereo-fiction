@@ -10,6 +10,7 @@
     "file": "0.mp4",
     "sequence": {
       "line": "Finding",
+      "layout": "stage",
       "accent": "Roxy",
       "paper": "#f4e9d8",
       "frames": ["study1", "band", "inkfinal"],
@@ -26,9 +27,11 @@
     "thumbnail": "preview-3.webp",
     "sequence": {
       "line": "A chain",
+      "layout": "rail",
       "accent": "of light",
       "paper": "#e4e6ed",
       "frames": ["ivory", "light", "chain"],
+      "captions": ["Laura’s wardrobe", "The performance", "Glass and light"],
       "chapters": [0, 2, 1]
     }
   },
@@ -42,6 +45,7 @@
     "thumbnail": "preview-1.webp",
     "sequence": {
       "line": "A giant",
+      "layout": "scale",
       "accent": "in miniature",
       "paper": "#e4e6d9",
       "frames": ["p0", "landing", "throw"],
@@ -58,6 +62,7 @@
     "thumbnail": "preview-rose64-final.webp",
     "sequence": {
       "line": "Inside",
+      "layout": "map",
       "accent": "Windling Meadow",
       "paper": "#f2e5b7",
       "frames": ["map", "grade", "scale"],
@@ -74,9 +79,15 @@
     "thumbnail": "preview-2.webp",
     "sequence": {
       "line": "Into",
+      "layout": "rail",
       "accent": "the arena",
       "paper": "#ffd7b5",
       "frames": ["aspen", "mogfinal", "vesper"],
+      "captions": [
+        "Aspen’s introduction",
+        "Opening shot",
+        "Vesper’s introduction"
+      ],
       "chapters": [0, 2, 0]
     }
   },
@@ -90,6 +101,7 @@
     "thumbnail": "preview-4.webp",
     "sequence": {
       "line": "One wish,",
+      "layout": "album",
       "accent": "four worlds",
       "paper": "#ebe2f6",
       "frames": ["w1", "w3", "w4"],

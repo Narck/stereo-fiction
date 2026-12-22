@@ -33,8 +33,9 @@
         </button>
         <nav>
           <button id="work">Work</button>
-          <button id="about">Studio</button>
-          <a href="mailto:hello@stereofiction.com">Contact <span>↗</span></a>
+          <button id="making">Behind the scenes</button>
+          <button id="about">About Me</button>
+          <button id="contact-link">Contact</button>
         </nav>
         <button class="reel"><i></i> Showreel</button>
       </header>
@@ -52,7 +53,7 @@
       </section>
       <div id="programme"></div>
       <section id="studio">
-        <div class="meta">Independent creative studio</div>
+        <div class="meta">About me</div>
         <h2>I'm Jeff.</h2>
         <p>
           I’m a creative director and music producer based in North Carolina.
@@ -69,6 +70,20 @@
         <button id="replay">Replay intro ↻</button>
       </section>
       <div id="strip" role="group" aria-label="Selected films"></div>
+      <footer id="contact">
+        <div class="invitation">
+          <h2>Start a project</h2>
+          <a id="email" href="mailto:hello@stereofiction.com"
+            >hello@<wbr />stereofiction.com<span aria-hidden="true">↗</span></a
+          >
+          <button id="copy-email">Copy email</button>
+          <div id="copy-status" role="status"></div>
+        </div>
+        <div class="signoff">
+          <img src="/ink.svg" alt="Stereo Fiction" />
+          <button id="return">Back to top ↑</button>
+        </div>
+      </footer>
       <template id="film-template"
         ><article>
           <div class="cover">
@@ -97,12 +112,16 @@
               </div>
             </section>
           </div>
-          <section class="sequence">
-            <button class="back-cut">↑ &nbsp; <span></span></button>
-            <div class="triptych"></div>
-            <h2 class="sequence-title"><span></span><em></em></h2>
-            <button class="read-cut">Behind the scenes ↗</button>
-          </section>
+          <div class="runway">
+            <section class="sequence">
+              <button class="back-cut">↑ &nbsp; <span></span></button>
+              <div class="track">
+                <h2 class="sequence-title"><span></span><em></em></h2>
+                <div class="triptych"></div>
+              </div>
+              <button class="read-cut">Behind the scenes ↗</button>
+            </section>
+          </div>
         </article></template
       >
     </main>

@@ -34,6 +34,17 @@ numbers. Full-size images and audio live in `public/process/`. Add the
 credits and chapter list to `production.json` under the exact movie filename.
 For a new opening cover, update the matching preload in `index.html`.
 
+Choose a composition with `sequence.layout`. The vertical layouts are
+`stage`, `scale`, `map` and `album`. Use `rail` for a horizontal sequence and
+provide one caption per frame. The sticky section uses the extra height of
+its wrapper as horizontal travel. Adjust `--travel` in `layouts.css` together
+with the frame positions. Visitors who prefer reduced motion get a stationary
+spread of the same three images.
+
+The Contact link leads to the closing panel. Its copy button reads the
+address from the email link. Keep the visible address and the About Me link
+in sync when changing it.
+
 ## Before publishing
 
 - Check Skip intro, Escape and Replay intro from Studio.
