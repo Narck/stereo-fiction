@@ -464,6 +464,34 @@ player.onclose = () => {
 }
 
 $('#lockup').innerHTML = logo
+const [upper, lower, star] = $('#eye').children
+const aperture = $('#star-window path')
+const rim = $('.iris-rim path')
+rim.setAttribute('d', star.getAttribute('d'))
+// The outer contour keeps the curtain visible everywhere except inside
+// the star. Both the gold mark and the opening use the original artwork.
+aperture.setAttribute(
+  'd',
+  'M-100000 -100000H100000V100000H-100000Z ' + star.getAttribute('d'),
+)
+const echoes = Array.from({ length: 4 }, () => {
+  const echo = star.cloneNode()
+  echo.classList.add('echo')
+  star.before(echo)
+  return echo
+})
+
+// Wrap each glyph so animating the O in Stereo doesn't also move the
+// referenced copy in Fiction. Keep the original SVG transforms intact.
+function glyphs(group) {
+  return Array.from(group.children, (letter) => {
+    const wrapper = document.createElementNS(group.namespaceURI, 'g')
+    letter.before(wrapper)
+    wrapper.append(letter)
+    return wrapper
+  })
+}
+const words = [glyphs($('#stereo')).reverse(), glyphs($('#fiction'))]
 
 // The opening uses the same stills as the strip. No second video download
 // competes with the first film if the visitor skips straight to playback.
@@ -477,6 +505,14 @@ function intro() {
   $('main').inert = true
   window.scrollTo({ top: 0, behavior: 'instant' })
   $('#intro').hidden = false
+  const iris = { radius: 1 }
+  const center = '570 487'
+  function openIris() {
+    const scale = iris.radius / 29
+    const transform = `translate(${innerWidth / 2} ${innerHeight / 2}) rotate(${(iris.radius / innerWidth) * 12}) scale(${scale}) translate(-570 -487)`
+    aperture.setAttribute('transform', transform)
+    rim.setAttribute('transform', transform)
+  }
   opening = gsap
     .timeline({
       onComplete() {
@@ -487,31 +523,72 @@ function intro() {
       },
     })
     .set(frames, { opacity: 0 })
-    .set('#intro', { clipPath: 'inset(0% 0 0%)' })
+    .set('#intro', { clipPath: 'none' })
+    .set(rim, { opacity: 0 })
+    .set('#lockup', { opacity: 1, scale: 1 })
     .fromTo(
       '#progress',
       { scaleX: 0 },
-      { scaleX: 1, duration: 1.65, ease: 'power2.inOut' },
+      { scaleX: 1, duration: 2, ease: 'power2.inOut' },
       0,
     )
     .fromTo(
-      '#eye',
-      { scaleY: 0, scaleX: 2, rotate: -24, transformOrigin: '50% 50%' },
-      { scale: 1, rotate: 0, duration: 0.55, ease: 'back.out(2)' },
+      star,
+      { svgOrigin: center, scale: 0, rotation: -155, opacity: 1 },
+      { scale: 4.8, rotation: -18, duration: 0.55, ease: 'power3.out' },
       0,
     )
     .fromTo(
-      '#stereo',
-      { x: 120, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.6, ease: 'expo.out' },
-      0.45,
+      echoes,
+      { svgOrigin: center, scale: 0.6, rotation: -145, opacity: 0.95 },
+      {
+        scale: 8,
+        rotation: 40,
+        opacity: 0,
+        stagger: 0.055,
+        duration: 0.66,
+        ease: 'power2.out',
+      },
+      0.05,
+    )
+    .to(
+      star,
+      { scale: 1, rotation: 0, duration: 0.53, ease: 'expo.inOut' },
+      0.48,
     )
     .fromTo(
-      '#fiction',
-      { x: -120, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.6, ease: 'expo.out' },
-      0.45,
+      [upper, lower],
+      { svgOrigin: center, scale: 2.7, rotation: -115, opacity: 0 },
+      { scale: 1, rotation: 0, opacity: 1, duration: 0.56, ease: 'power3.out' },
+      0.56,
     )
+  words.forEach((letters, side) => {
+    const direction = side ? 1 : -1
+    opening.fromTo(
+      letters,
+      {
+        transformOrigin: '50% 50%',
+        scaleX: 0.08,
+        scaleY: 0.5,
+        x: -direction * 54,
+        y: direction * 34,
+        rotation: direction * 32,
+        opacity: 0,
+      },
+      {
+        scale: 1,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1,
+        duration: 0.46,
+        stagger: 0.048,
+        ease: 'back.out(1.35)',
+      },
+      0.74,
+    )
+  })
+  opening
     .fromTo(
       frames,
       { opacity: 0, scale: 1.12 },
@@ -523,33 +600,38 @@ function intro() {
         repeat: 0,
         ease: 'power2.out',
       },
-      0.52,
+      0.58,
     )
-    .to(frames, { opacity: 0, stagger: 0.21, duration: 0.25 }, 0.84)
-    .to('#eye', { scaleY: 0.04, yoyo: true, repeat: 1, duration: 0.09 }, 1.13)
-    .fromTo(
-      '#lockup',
-      { scale: 0.8 },
-      { scale: 1, duration: 1.5, ease: 'power2.out' },
-      0,
-    )
-    .to('#lockup', { scale: 1.4, opacity: 0, duration: 0.4 }, 1.48)
+    .to(frames, { opacity: 0, stagger: 0.21, duration: 0.25 }, 0.9)
     .to(
-      '#intro',
-      { clipPath: 'inset(50% 0 50%)', duration: 0.66, ease: 'expo.inOut' },
-      1.63,
+      '#lockup',
+      { scale: 1.16, opacity: 0, duration: 0.42, ease: 'power2.in' },
+      1.78,
+    )
+    .call(openIris, [], 1.84)
+    .set('#intro', { clipPath: 'url(#star-window)' }, 1.85)
+    .to(rim, { opacity: 1, duration: 0.12 }, 1.92)
+    .to(
+      iris,
+      {
+        radius: () => Math.hypot(innerWidth, innerHeight) * 2,
+        onUpdate: openIris,
+        duration: 0.84,
+        ease: 'power3.in',
+      },
+      1.85,
     )
     .fromTo(
       'canvas',
       { scale: 1.16 },
       { scale: 1, duration: 1, ease: 'power3.out' },
-      1.72,
+      2,
     )
     .fromTo(
       ['.manifesto > *', 'header', '#enter'],
       { opacity: 0, y: 35 },
       { opacity: 1, y: 0, duration: 0.54, stagger: 0.07, ease: 'power3.out' },
-      1.97,
+      2.16,
     )
   if (reduce.matches) opening.progress(1)
 }

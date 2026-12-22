@@ -46,8 +46,23 @@
     <script type="module" src="/main.js"></script>
   </head>
   <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <clipPath id="star-window">
+          <path clip-rule="evenodd" />
+        </clipPath>
+      </defs>
+    </svg>
     <div id="intro">
       <div id="lockup"></div>
+      <svg class="iris-rim" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
       <div id="progress"></div>
       <button id="skip">Skip intro ↗</button>
     </div>
